@@ -21,9 +21,9 @@
     - 13 assertions failed against the old wording.
 - [x] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`) (4ce2477)
   - [x] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
-- [~] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`)
-  - [ ] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
-  - [ ] Sub-task: Verify `.agents/skills/` matches `skills/` and run `go test ./cmd/...` (Refactor)
+- [x] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`) (2e8dfbd)
+  - [x] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
+  - [x] Sub-task: Verify `.agents/skills/` matches `skills/` and run `go test ./cmd/...` (Refactor)
 - [ ] Task: Phase 2 Verification & Checkpoint
   - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
   - [ ] Sub-task: Run `go test -race -cover ./...`, `go vet ./...`, `CI=true npm test`, and `go run . validate`

@@ -20,7 +20,7 @@ Make the rationale-link exception mode-aware everywhere it is stated:
 ## Scope
 
 - `.cooper/definition/workflow.md` and `templates/workflow.md` (kept in parity).
-- `skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup` (`.agents/skills/` is the same tree through a symlink).
+- `skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup` (and their installed copies under `.agents/skills/`, kept byte-identical by `TestSkills_InstalledCopyMatchesSource`).
 - `cmd/skills_test.go`: new tests pinning the mode-aware wording in the skills and the two workflow files.
 - `internal/validator`: regression tests proving `cooper validate` accepts commit permalinks. No validator code change is needed, because both link rules already skip URLs.
 - `documentation` living spec: the rationale-link scenario becomes mode-aware.
