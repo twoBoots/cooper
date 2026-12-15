@@ -38,12 +38,12 @@
   - [x] Sub-task: Commit Phase 3 checkpoint with verification Git Note and push
 
 ## Phase 4: Workflow Templates & Documentation
-- [~] Task: Workflow & Reference Docs Update
-  - [ ] Sub-task: Update docs test assertions (`tests/docs-workflow.test.mjs`, `tests/docs-guides.test.mjs`) to verify `baseline` vs `full` mode documentation and pre-merge spec-delta finalisation (Red)
-  - [ ] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, `.cooper/COOPER.md`, `AGENTS.template.md`, `README.md`, `docs/guide/workflow.md`, and `docs/rfc-draft-prs.md` (Green)
-  - [ ] Sub-task: Verify `npm test`, `go test ./...`, and `cooper validate` all pass cleanly (Refactor)
-- [ ] Task: Phase 4 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run full Go + Node test suites and `cooper validate`
-  - [ ] Sub-task: Present manual verification plan and obtain user approval
-  - [ ] Sub-task: Commit Phase 4 checkpoint with verification Git Note and push
+- [x] Task: Workflow & Reference Docs Update (b6a8050)
+  - [x] Sub-task: Update docs test assertions (`tests/docs-workflow.test.mjs`, `tests/docs-guides.test.mjs`) to verify `baseline` vs `full` mode documentation and pre-merge spec-delta finalisation (Red)
+  - [x] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, `.cooper/COOPER.md`, `AGENTS.template.md`, `README.md`, `docs/guide/workflow.md`, and `docs/rfc-draft-prs.md` (Green)
+  - [x] Sub-task: Verify `npm test`, `go test ./...`, and `cooper validate` all pass cleanly (Refactor)
+- [x] Task: Phase 4 Verification & Checkpoint [checkpoint: 44460c2]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run full Go + Node test suites and `cooper validate`
+  - [x] Sub-task: Present manual verification plan and obtain user approval
+  - [x] Sub-task: Commit Phase 4 checkpoint with verification Git Note and push
