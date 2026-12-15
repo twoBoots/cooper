@@ -1,0 +1,3 @@
+Task: Update Workflow and Template
+Scope: .cooper/definition/workflow.md, templates/workflow.md
+Summary: Green for TestWorkflow_RationaleLinksAreModeAwareAndInParity. The Rationale Links exception now gives a full-mode archive form and a baseline-mode commit permalink form, with guidance on choosing the commit. Wording is identical in both files.
