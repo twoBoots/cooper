@@ -18,6 +18,9 @@
     - **Non-Requirement Exceptions (Outside Requirement Text and Scenario Steps Only):**
       1. **Rationale Links:** Link frozen archived tracks, approved or archived RFCs, or frozen macro contracts by file path and exact heading name (e.g. `.cooper/archive/<track_id>/design.md#<Heading Name>`).
       2. **Open Known Gaps:** Cite the tracking ticket while the gap is open; remove the entry once the ticket ships.
+13. **Repository Mode (`.cooper/config.json`):** Repositories operate in either `baseline` mode (default) or `full` mode (audit opt-in), declared in `.cooper/config.json` (`{"mode": "baseline"}` or `{"mode": "full"}`):
+    - **`baseline` (default):** Only baseline definitions and living specs live on `main` (no `.cooper/archive/` or `.cooper/tracks.md`). Track files are committed on the track branch for remote backup, handoff, and review fixes, then deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`.
+    - **`full` (audit opt-in):** Retains `.cooper/archive/` and `.cooper/tracks.md` on `main` for regulated or no-PR workflows requiring a permanent in-repo audit trail.
 
 ---
 
@@ -147,8 +150,10 @@ Once all phases are complete:
    - Create temporary `prbody.md` detailing Track ID, work summary, requirement mappings, Spec Delta references, and verification steps.
    - Run `gh pr create --title "feat(cooper): <track_description>" --body-file prbody.md`.
    - Remove `prbody.md`.
-4. **Merge & Spec Delta Integration**:
-   - Upon PR approval and merge to `main`, merge Spec Deltas (`.cooper/active/<track_id>/spec-deltas/`) into `.cooper/specs/`, stripping ticket/issue/PR/track numbers, decision or open-question markers, and bare section numbers (replacing section numbers with exact heading names).
-   - Move active track to `.cooper/archive/`.
+4. **Final Pre-Merge Commit & Spec Delta Integration**:
+   - Keep `.cooper/active/<track_id>/` on the track branch through PR review fixes.
+   - Once approved, create the final pre-merge commit on the track branch: sync with `origin/main`, apply `.cooper/active/<track_id>/spec-deltas/` into `.cooper/specs/` (stripping ticket/issue/PR/track numbers, decision or open-question markers, and bare section numbers, replacing section numbers with exact heading names).
+   - **In `baseline` mode:** Distil `proposal.md` and `design.md` into the PR description and delete `.cooper/active/<track_id>/` in the final pre-merge commit so track files never enter `main`'s tree. Prefer squash-merge or merge-commit (merge-commit preserves Git Notes if pushed); avoid rebase-merge.
+   - **In `full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` in the final pre-merge commit.
 5. **Teardown Worktree (`git agent-stop <track_id>`)**:
-   - Execute `git agent-stop <track_id>` to delete the `.worktrees/<track_id>` directory and local branch.
+   - After PR merge, execute `git agent-stop <track_id>` to delete the `.worktrees/<track_id>` directory and local branch.

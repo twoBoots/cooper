@@ -175,3 +175,46 @@ func TestSkills_NoDuplicateTree(t *testing.T) {
 		}
 	}
 }
+
+func TestSkills_DocumentBaselineAndFullModes(t *testing.T) {
+	expectations := map[string][]string{
+		"cooper-setup": {
+			".cooper/config.json",
+			"baseline",
+			"full",
+		},
+		"cooper-new-track": {
+			"baseline",
+			"full",
+		},
+		"cooper-implement": {
+			".cooper/config.json",
+			"baseline",
+		},
+		"cooper-review": {
+			".cooper/config.json",
+			"baseline",
+			"proposal.md",
+			"design.md",
+			"final pre-merge commit",
+		},
+		"cooper-rfc": {
+			".cooper/config.json",
+			"baseline",
+			"Draft PR body",
+		},
+		"cooper-status": {
+			".cooper/config.json",
+			"baseline",
+		},
+	}
+
+	for skill, needles := range expectations {
+		content := readSkill(t, skill)
+		for _, needle := range needles {
+			if !strings.Contains(content, needle) {
+				t.Errorf("skills/%s/SKILL.md missing mode requirement %q", skill, needle)
+			}
+		}
+	}
+}

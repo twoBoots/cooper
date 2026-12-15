@@ -34,6 +34,11 @@ The Cooper framework establishes a repeatable lifecycle for engineering changes,
   </div>
 </div>
 
+## Repository Modes (`.cooper/config.json`)
+Cooper supports two repository modes configured in `.cooper/config.json`:
+- **`baseline` (default):** Only baseline definitions and living specs live on `main` (no `.cooper/archive/` or `.cooper/tracks.md`). Track files remain committed on the track branch through review fixes and are deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`. Rationale from `proposal.md` and `design.md` is distilled into the PR description.
+- **`full` (audit opt-in):** Retains `.cooper/archive/` and `.cooper/tracks.md` on `main` for regulated or no-PR workflows requiring a permanent in-repo track trail.
+
 ## 1. Architectural Initiative - `/cooper-rfc`
 When a proposed change may introduce large architecture modifications or affects multiple codeowners, start with an RFC:
 - Draft an architectural RFC in `.cooper/active/rfc-<name>/rfc.md`.
@@ -66,7 +71,8 @@ Work strictly inside the dedicated [Troop](https://twoboots.github.io/troop) wor
 Before opening or merging a PR, act as a principal engineer to:
 - Audit all changed files against the track's Spec Deltas.
 - Confirm 100% adherence to project code styleguides and test coverage criteria.
-- Archive the track into `.cooper/archive/<track_id>/` upon completion.
+- Distil `proposal.md` and `design.md` into the PR description (required in `baseline` mode).
+- In the final pre-merge commit, sync `origin/main`, apply `spec-deltas/` to `.cooper/specs/`, and either delete `.cooper/active/<track_id>/` (`baseline` mode) or move it to `.cooper/archive/<track_id>/` (`full` mode).
 - Tear down the worktree cleanly using `git agent-stop <track_id>` after human approval and pull request merge.
 
 <style>

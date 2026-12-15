@@ -7,13 +7,121 @@ set -e
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/twoBoots/cooper/main/install.sh | bash
-#   or: ./install.sh [target_directory]
+#   or: ./install.sh [--mode baseline|full] [target_directory]
 
 RAW_BASE_URL="https://raw.githubusercontent.com/twoBoots/cooper/main"
 TROOP_RAW_BASE_URL="https://raw.githubusercontent.com/twoBoots/troop/main"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}" 2>/dev/null)" && pwd || true)"
-TARGET_DIR="${1:-$(pwd)}"
+COOPER_MODE="baseline"
+TARGET_DIR="$(pwd)"
 COOPER_RELEASE_BASE_URL="https://github.com/twoBoots/cooper/releases/latest/download"
+
+# Parse installer CLI arguments (--mode baseline|full and optional target_directory).
+parse_install_args() {
+    COOPER_MODE="baseline"
+    TARGET_DIR="$(pwd)"
+
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --mode)
+                if [ "$#" -lt 2 ]; then
+                    echo "Error: --mode requires a value (baseline or full)." >&2
+                    return 1
+                fi
+                COOPER_MODE="$2"
+                shift 2
+                ;;
+            --mode=*)
+                COOPER_MODE="${1#--mode=}"
+                shift
+                ;;
+            -*)
+                echo "Error: Unknown option '$1'. Usage: install.sh [--mode baseline|full] [target_directory]" >&2
+                return 1
+                ;;
+            *)
+                TARGET_DIR="$1"
+                shift
+                ;;
+        esac
+    done
+
+    case "$COOPER_MODE" in
+        baseline | full)
+            return 0
+            ;;
+        *)
+            echo "Error: Invalid mode '$COOPER_MODE'. Supported modes: baseline, full." >&2
+            return 1
+            ;;
+    esac
+}
+
+# Scaffold mode-dependent Cooper workspace files (.cooper/config.json, .cooper/index.md,
+# and full-mode tracks.md / archive/).
+scaffold_cooper_mode_files() {
+    local mode="${1:-baseline}"
+
+    mkdir -p .cooper
+    cat << EOF > .cooper/config.json
+{
+  "mode": "${mode}"
+}
+EOF
+
+    if [ "$mode" = "full" ]; then
+        mkdir -p .cooper/active .cooper/archive
+        cat << 'EOF' > .cooper/index.md
+# Project Context (.cooper)
+
+## Definition
+- [Product Definition](./definition/product.md)
+- [Product Guidelines](./definition/product-guidelines.md)
+- [Tech Stack](./definition/tech-stack.md)
+- [Workflow](./definition/workflow.md)
+- [Code Style Guides](./code_styleguides/)
+
+## Living Specifications
+- [Capability Specs](./specs/)
+
+## Tracks
+- [Tracks Registry](./tracks.md)
+- [Active Tracks](./active/)
+- [Archive](./archive/)
+
+## Capabilities
+- [Agent Skills](../.agents/skills/)
+EOF
+        if [ ! -f ".cooper/tracks.md" ]; then
+            cat << 'EOF' > .cooper/tracks.md
+# Tracks Registry
+
+All active and completed Cooper tracks are registered below.
+
+---
+EOF
+        fi
+    else
+        cat << 'EOF' > .cooper/index.md
+# Project Context (.cooper)
+
+## Definition
+- [Product Definition](./definition/product.md)
+- [Product Guidelines](./definition/product-guidelines.md)
+- [Tech Stack](./definition/tech-stack.md)
+- [Workflow](./definition/workflow.md)
+- [Code Style Guides](./code_styleguides/)
+
+## Living Specifications
+- [Capability Specs](./specs/)
+
+## Capabilities
+- [Agent Skills](../.agents/skills/)
+EOF
+    fi
+
+    return 0
+}
 
 # Helper function to fetch or copy a file from Cooper repo
 get_cooper_file() {
@@ -249,6 +357,8 @@ if [ -n "${COOPER_INSTALL_LIB_ONLY:-}" ]; then
     return 0 2>/dev/null || exit 0
 fi
 
+parse_install_args "$@"
+
 cd "$TARGET_DIR"
 
 if [ ! -d ".git" ] && ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -273,7 +383,10 @@ else
 fi
 
 # Ensure base .cooper directory tree exists
-mkdir -p .cooper/definition .cooper/code_styleguides .cooper/specs .cooper/active .cooper/archive .agents/skills
+mkdir -p .cooper/definition .cooper/code_styleguides .cooper/specs .agents/skills
+if [ "$COOPER_MODE" = "full" ]; then
+    mkdir -p .cooper/active .cooper/archive
+fi
 
 # Relocate TROOP.md into .cooper/ to keep project root clean, repointing
 # any references the Troop installer left behind.
@@ -305,8 +418,8 @@ if [ "$CONDUCTOR_EXISTS" = true ]; then
         cp -r conductor/code_styleguides/* .cooper/code_styleguides/ 2>/dev/null || true
     fi
     
-    # Migrate tracks into archive
-    if [ -d "conductor/tracks" ]; then
+    # Migrate tracks into archive (full mode only)
+    if [ "$COOPER_MODE" = "full" ] && [ -d "conductor/tracks" ]; then
         cp -r conductor/tracks/* .cooper/archive/ 2>/dev/null || true
     fi
     echo "  [✓] Conductor configuration migrated to .cooper/"
@@ -344,40 +457,9 @@ echo "  [3/7] Installing Cooper workflow specification & COOPER.md..."
 get_cooper_file ".cooper/definition/workflow.md" ".cooper/definition/workflow.md"
 get_cooper_file ".cooper/COOPER.md" ".cooper/COOPER.md"
 
-# Scaffold Handshake Index (.cooper/index.md)
-cat << 'EOF' > .cooper/index.md
-# Project Context (.cooper)
-
-## Definition
-- [Product Definition](./definition/product.md)
-- [Product Guidelines](./definition/product-guidelines.md)
-- [Tech Stack](./definition/tech-stack.md)
-- [Workflow](./definition/workflow.md)
-- [Code Style Guides](./code_styleguides/)
-
-## Living Specifications
-- [Capability Specs](./specs/)
-
-## Tracks
-- [Tracks Registry](./tracks.md)
-- [Active Tracks](./active/)
-- [Archive](./archive/)
-
-## Capabilities
-- [Agent Skills](../.agents/skills/)
-EOF
-
-# Initialize tracks registry if missing
-if [ ! -f ".cooper/tracks.md" ]; then
-    cat << 'EOF' > .cooper/tracks.md
-# Tracks Registry
-
-All active and completed Cooper tracks are registered below.
-
----
-EOF
-fi
-echo "  [✓] Installed .cooper/definition/workflow.md, COOPER.md & index.md"
+# Scaffold mode-dependent files (.cooper/config.json, .cooper/index.md, and full-mode registry)
+scaffold_cooper_mode_files "$COOPER_MODE"
+echo "  [✓] Installed .cooper/definition/workflow.md, COOPER.md, config.json (mode: $COOPER_MODE) & index.md"
 
 # 4. Install Project-Local Agent Skills (.agents/skills/cooper-*)
 echo "  [4/7] Installing project-local Cooper skills into .agents/skills/..."

@@ -66,6 +66,10 @@ All active and completed Cooper tracks are registered below.
   - Worktree: `.worktrees/bump-cli-v1.2.1`
   - Link: [.cooper/active/bump-cli-v1.2.1/index.md](.cooper/active/bump-cli-v1.2.1/index.md)
 
+- [x] **Track: Add baseline vs full repository modes** (`repo-modes-baseline-full`)
+  - Worktree: `.worktrees/repo-modes-baseline-full`
+  - Link: [.cooper/active/repo-modes-baseline-full/index.md](.cooper/active/repo-modes-baseline-full/index.md)
+
 
 
 

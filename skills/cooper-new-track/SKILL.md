@@ -109,13 +109,15 @@ Present `plan.md` to user for approval.
 ## 5. Register Track & Commit
 
 1. Create `.cooper/active/<track_id>/index.md` linking to `proposal.md`, `design.md`, `plan.md`, `spec-deltas/`, and `metadata.json`.
-2. Update `.cooper/tracks.md` (Tracks Registry) appending:
-   ```markdown
-   - [ ] **Track: <Track Description>**
-     - Worktree: `.worktrees/<track_id>`
-     - Link: [.cooper/active/<track_id>/index.md](.cooper/active/<track_id>/index.md)
-   ```
-3. Stage track files and commit in the worktree:
+2. **Mode-Aware Registration:**
+   - **In `full` mode:** Update `.cooper/tracks.md` (Tracks Registry) appending:
+     ```markdown
+     - [ ] **Track: <Track Description>**
+       - Worktree: `.worktrees/<track_id>`
+       - Link: [.cooper/active/<track_id>/index.md](.cooper/active/<track_id>/index.md)
+     ```
+   - **In `baseline` mode:** Do NOT create or edit `.cooper/tracks.md`. Active work is tracked via `git troop` and GitHub Issues/PRs. Track files under `.cooper/active/<track_id>/` are still committed on the track branch for remote backup and handoff, and deleted in the final pre-merge commit.
+3. Stage track files (and `.cooper/tracks.md` in `full` mode) and commit in the worktree:
    `chore(cooper): Initialize track '<track_id>'`
 4. Push initial branch: `git push -u origin <track_id>`
 

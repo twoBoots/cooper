@@ -25,10 +25,10 @@ You are the **Cooper Implementer**. Your goal is to execute tasks defined in an 
 
 ## 1. Handshake & Context Initialization
 
-1. **Locate Index:** Verify `.cooper/index.md`. If missing, prompt user to run `cooper-setup`.
+1. **Locate Index & Mode:** Verify `.cooper/index.md` and read `.cooper/config.json` (`baseline` or `full`). If `.cooper/index.md` is missing, prompt user to run `cooper-setup`.
 2. **Identify Track Context:**
    - Detect if the current working directory is already inside an active worktree (`.worktrees/<track_id>`).
-   - If in project root, check `.cooper/tracks.md` or run `git troop` to list active tracks.
+   - If in project root, run `git troop` (and inspect `.cooper/tracks.md` in `full` mode) to list active tracks.
    - Propose the active track to work on and navigate/cd to `.worktrees/<track_id>`.
 3. **Load Track Artifacts:**
    - Read `.cooper/active/<track_id>/proposal.md`
@@ -156,9 +156,9 @@ Once all phases and tasks in `plan.md` are marked `[x]`:
 
 1. **Living Files Stand Alone Cleanup:**
    - Before merging Spec Deltas (`.cooper/active/<track_id>/spec-deltas/`) into `.cooper/specs/<capability>/spec.md` or committing edits to `.cooper/definition/`, strip ticket/issue/PR/track numbers, decision or open-question markers (`D14`, `DEC-1`, `OQ-4`), and bare section numbers (replace section numbers with exact heading names). Any rationale link to a frozen archived track, approved/archived RFC, or frozen macro contract (file path + heading name) or open known-gap ticket citation MUST sit outside requirement text and scenario steps.
-2. **Update Registry & Metadata:**
+2. **Update Metadata (and Registry in `full` mode):**
    - Update `metadata.json` status to `completed`.
-   - Update `.cooper/tracks.md` status to `[x]`.
+   - In `full` mode only, update `.cooper/tracks.md` status to `[x]`. (In `baseline` mode, do not touch `.cooper/tracks.md`.)
    - Commit: `chore(cooper): Complete track '<track_id>'`.
 3. **Remote Push:**
    - Execute: `git push origin <track_id>`.

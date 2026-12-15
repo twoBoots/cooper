@@ -11,6 +11,10 @@ func ValidateRepository(rootDir string) ([]ValidationError, error) {
 	var allErrors []ValidationError
 	cooperDir := filepath.Join(rootDir, ".cooper")
 
+	// 0. Resolve Repository Mode (.cooper/config.json)
+	mode, cfgErrs := LoadRepoConfig(cooperDir)
+	allErrors = append(allErrors, cfgErrs...)
+
 	// 1. Validate Living Specs
 	specsDir := filepath.Join(cooperDir, "specs")
 	if _, err := os.Stat(specsDir); err == nil {
@@ -66,9 +70,15 @@ func ValidateRepository(rootDir string) ([]ValidationError, error) {
 		}
 	}
 
-	// 3. Validate Tracks Registry Parity
-	parityErrs := ValidateTracksRegistryParity(cooperDir)
-	allErrors = append(allErrors, parityErrs...)
+	// 3. Mode-Aware Registry & Baseline Cleanliness Checks
+	switch mode {
+	case RepoModeFull:
+		parityErrs := ValidateTracksRegistryParity(cooperDir)
+		allErrors = append(allErrors, parityErrs...)
+	case RepoModeBaseline:
+		baselineErrs := ValidateBaselineCleanliness(cooperDir)
+		allErrors = append(allErrors, baselineErrs...)
+	}
 
 	// 4. Audit Markdown Links
 	linkErrs := AuditRepositoryLinks(rootDir)
