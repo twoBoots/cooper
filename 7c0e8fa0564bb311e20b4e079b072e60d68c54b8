@@ -1,0 +1,3 @@
+Task: Parity Tests for Mode-Aware Rationale Links
+Scope: cmd/skills_test.go
+Summary: Red. TestSkills_RationaleLinksAreModeAware requires the shared baseline clause in cooper-setup, cooper-rfc, cooper-new-track, cooper-implement and cooper-review, plus review, setup and implement specific instructions. TestWorkflow_RationaleLinksAreModeAwareAndInParity requires an identical, two-mode Rationale Links block in .cooper/definition/workflow.md and templates/workflow.md. 13 assertions fail against current wording.
