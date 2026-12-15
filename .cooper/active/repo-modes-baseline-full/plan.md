@@ -1,0 +1,49 @@
+# Implementation Plan: Configurable Repository Modes (`baseline` vs `full`)
+
+## Phase 1: Validator Mode Resolution & Baseline Enforcement (Go CLI)
+- [ ] Task: Config Parser & Backward-Compatible Mode Resolution (`internal/validator/config.go`)
+  - [ ] Sub-task: Write unit tests for `LoadRepoConfig` covering explicit `baseline`, explicit `full`, invalid JSON, unsupported mode, and absent-config inference (`tracks.md`/`archive/` -> `full`, otherwise `baseline`) (Red)
+  - [ ] Sub-task: Implement `RepoConfig`, `RepoModeBaseline`, `RepoModeFull`, and `LoadRepoConfig` in `internal/validator/config.go` (Green)
+  - [ ] Sub-task: Refactor and verify >80% coverage (Refactor)
+- [ ] Task: Mode-Aware Validation Engine (`internal/validator/engine.go`, `internal/validator/metadata.go`)
+  - [ ] Sub-task: Write unit tests for `ValidateBaselineCleanliness` and `ValidateRepository` in `baseline` mode (skips `tracks.md` parity, fails when `.cooper/tracks.md` or `.cooper/archive/` exists) and `full` mode (enforces `tracks.md` parity) (Red)
+  - [ ] Sub-task: Implement `ValidateBaselineCleanliness` and wire mode-aware branching into `ValidateRepository` (Green)
+  - [ ] Sub-task: Refactor and verify `go test ./...` passes with >80% coverage (Refactor)
+- [ ] Task: Phase 1 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run `go test -race -cover ./...` and `go vet ./...`
+  - [ ] Sub-task: Present manual verification plan and obtain user approval
+  - [ ] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
+
+## Phase 2: Installer Mode Scaffolding (`install.sh`)
+- [ ] Task: Mode Flag Parsing & Scaffolding Helper (`install.sh`, `cmd/installer_test.go`)
+  - [ ] Sub-task: Write tests in `cmd/installer_test.go` covering default `baseline` mode (writes `.cooper/config.json`, omits `tracks.md` and `archive/`, clean `index.md`), `--mode full` opt-in, invalid `--mode` rejection, and `cooper validate` passing on both freshly scaffolded layouts (Red)
+  - [ ] Sub-task: Implement `--mode baseline|full` argument parsing and `scaffold_cooper_mode_files` helper in `install.sh` (Green)
+  - [ ] Sub-task: Refactor and verify `bash -n install.sh` and `go test ./cmd/...` pass (Refactor)
+- [ ] Task: Phase 2 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run `go test -race -cover ./...`
+  - [ ] Sub-task: Present manual verification plan and obtain user approval
+  - [ ] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
+
+## Phase 3: Cooper Skills & Skill Parity Tests
+- [ ] Task: Skill Tests for Mode Awareness (`cmd/skills_test.go`)
+  - [ ] Sub-task: Write tests in `cmd/skills_test.go` verifying mode configuration in `cooper-setup`, PR rationale distillation and final-commit cleanup in `cooper-review`, Draft PR RFC behaviour in `cooper-rfc`, and `.agents/skills` parity (Red)
+  - [ ] Sub-task: Update all 6 skills in `skills/cooper-*/SKILL.md` (`cooper-setup`, `cooper-new-track`, `cooper-implement`, `cooper-review`, `cooper-rfc`, `cooper-status`) for `baseline` and `full` modes (Green)
+  - [ ] Sub-task: Mirror updated skills to `.agents/skills/cooper-*/SKILL.md` and verify `go test ./cmd/...` passes (Refactor)
+- [ ] Task: Phase 3 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run `go test -race -cover ./...`
+  - [ ] Sub-task: Present manual verification plan and obtain user approval
+  - [ ] Sub-task: Commit Phase 3 checkpoint with verification Git Note and push
+
+## Phase 4: Workflow Templates & Documentation
+- [ ] Task: Workflow & Reference Docs Update
+  - [ ] Sub-task: Update docs test assertions (`tests/docs-workflow.test.mjs`, `tests/docs-guides.test.mjs`) to verify `baseline` vs `full` mode documentation and pre-merge spec-delta finalisation (Red)
+  - [ ] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, `.cooper/COOPER.md`, `AGENTS.template.md`, `README.md`, `docs/guide/workflow.md`, and `docs/rfc-draft-prs.md` (Green)
+  - [ ] Sub-task: Verify `npm test`, `go test ./...`, and `cooper validate` all pass cleanly (Refactor)
+- [ ] Task: Phase 4 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run full Go + Node test suites and `cooper validate`
+  - [ ] Sub-task: Present manual verification plan and obtain user approval
+  - [ ] Sub-task: Commit Phase 4 checkpoint with verification Git Note and push
