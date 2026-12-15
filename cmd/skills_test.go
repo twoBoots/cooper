@@ -218,3 +218,72 @@ func TestSkills_DocumentBaselineAndFullModes(t *testing.T) {
 		}
 	}
 }
+
+func TestWorkflow_DocumentsReuseBeforeBuilding(t *testing.T) {
+	files := []string{
+		"../templates/workflow.md",
+		"../.cooper/definition/workflow.md",
+	}
+
+	requiredPhrases := []string{
+		"Reuse Before Building",
+		"The codebase",
+		"preferred libraries",
+		"declared dependency",
+		"transitive dependency",
+		"tech-stack change",
+		"design.md",
+	}
+
+	for _, path := range files {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed reading %s: %v", path, err)
+		}
+		content := string(data)
+		lower := strings.ToLower(content)
+
+		for _, phrase := range requiredPhrases {
+			if !strings.Contains(lower, strings.ToLower(phrase)) {
+				t.Errorf("%s missing Reuse Before Building phrase %q", path, phrase)
+			}
+		}
+
+		// Verify strict lookup order: codebase -> preferred libraries -> declared dependency.
+		sectionIdx := strings.Index(lower, "reuse before building")
+		if sectionIdx == -1 {
+			continue
+		}
+		section := lower[sectionIdx:]
+		codebaseIdx := strings.Index(section, "the codebase")
+		preferredIdx := strings.Index(section, "preferred libraries")
+		declaredIdx := strings.Index(section, "declared dependency")
+		if codebaseIdx == -1 || preferredIdx == -1 || declaredIdx == -1 {
+			continue
+		}
+		if !(codebaseIdx < preferredIdx && preferredIdx < declaredIdx) {
+			t.Errorf("%s Reuse Before Building lookup order must be codebase -> preferred libraries -> declared dependency", path)
+		}
+	}
+}
+
+func TestTechStack_DocumentsPreferredLibrariesSlot(t *testing.T) {
+	files := []string{
+		"../templates/tech-stack.md",
+		"../.cooper/definition/tech-stack.md",
+	}
+
+	for _, path := range files {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed reading %s: %v", path, err)
+		}
+		content := string(data)
+		if !strings.Contains(content, "## Preferred Libraries") {
+			t.Errorf("%s missing optional '## Preferred Libraries' section", path)
+		}
+		if !strings.Contains(strings.ToLower(content), "optional") {
+			t.Errorf("%s should document that Preferred Libraries is optional", path)
+		}
+	}
+}

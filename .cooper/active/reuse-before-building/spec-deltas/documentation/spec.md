@@ -3,7 +3,7 @@
 ## Capability
 `documentation` (`.cooper/specs/documentation/spec.md`)
 
-## Changes
+## Requirements
 
 + ### Requirement: Reuse Before Building
 + Cooper workflow documentation, tech-stack templates, and agent skills SHALL require agents to check for existing reuse options before introducing a new helper, composable, hook, component, or utility, and to verify compliance during code review.
