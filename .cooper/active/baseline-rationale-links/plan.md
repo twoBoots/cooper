@@ -1,7 +1,7 @@
 # Implementation Plan: Mode-Aware Rationale Links
 
 ## Phase 1: Validator Regression Coverage
-- [ ] Task: Commit Permalink Rationale Links Pass Validation (`internal/validator/link_auditor_test.go`, `internal/validator/code_path_auditor_test.go`)
+- [~] Task: Commit Permalink Rationale Links Pass Validation (`internal/validator/link_auditor_test.go`, `internal/validator/code_path_auditor_test.go`)
   - [ ] Sub-task: Write tests: an `https://` commit permalink rationale link raises no `link/target-exists` error; a relative `.cooper/archive/` link with no archive directory is reported; a backticked commit permalink in a skill raises no `link/code-path-exists` error (Red, or characterisation if already green)
   - [ ] Sub-task: Change validator code only if a test fails (Green)
   - [ ] Sub-task: Refactor and verify `go test -cover ./internal/validator/...` stays >80% (Refactor)
