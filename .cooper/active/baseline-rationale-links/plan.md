@@ -16,9 +16,10 @@
   - [x] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
 
 ## Phase 2: Mode-Aware Wording in Workflow, Templates, and Skills
-- [~] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`)
-  - [ ] Sub-task: Write `TestSkills_RationaleLinksAreModeAware` and `TestWorkflow_RationaleLinksAreModeAwareAndInParity` (Red)
-- [ ] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`)
+- [x] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`) (7c0e8fa)
+  - [x] Sub-task: Write `TestSkills_RationaleLinksAreModeAware` and `TestWorkflow_RationaleLinksAreModeAwareAndInParity` (Red)
+    - 13 assertions failed against the old wording.
+- [~] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`)
   - [ ] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
 - [ ] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`)
   - [ ] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
