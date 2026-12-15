@@ -1,0 +1,3 @@
+Task: Update Skills
+Scope: skills/ and .agents/skills/ for cooper-new-track, cooper-rfc, cooper-implement, cooper-review, cooper-setup
+Summary: Green for TestSkills_RationaleLinksAreModeAware. Each skill that restates the rationale-link exception carries the shared baseline clause. cooper-review adds a baseline permalink check, cooper-implement pins the permalink to a commit before finalisation, cooper-setup flags archive links in baseline audits and rewrites them on a full to baseline switch. Installed copies resynced byte-for-byte.
