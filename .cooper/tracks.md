@@ -70,7 +70,7 @@ All active and completed Cooper tracks are registered below.
   - Worktree: `.worktrees/repo-modes-baseline-full`
   - Link: [.cooper/active/repo-modes-baseline-full/index.md](.cooper/active/repo-modes-baseline-full/index.md)
 
-- [ ] **Track: Make rationale-link examples mode-aware for baseline repositories** (`baseline-rationale-links`)
+- [x] **Track: Make rationale-link examples mode-aware for baseline repositories** (`baseline-rationale-links`)
   - Worktree: `.worktrees/baseline-rationale-links`
   - Link: [.cooper/active/baseline-rationale-links/index.md](.cooper/active/baseline-rationale-links/index.md)
 

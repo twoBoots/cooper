@@ -97,3 +97,9 @@ The Cooper CLI validator SHALL read repository mode (`baseline` or `full`) from 
 - WHEN running `cooper validate`
 - THEN the validator MUST verify `.cooper/tracks.md` exists and references every active track in `.cooper/active/`.
 
+#### Scenario: Validation Accepts Commit Permalink Rationale Links
+- GIVEN a living file or skill that links rationale through an `https://` commit permalink
+- WHEN `cooper validate` runs in either `baseline` or `full` mode
+- THEN the validator MUST NOT report the permalink under `link/target-exists` or `link/code-path-exists`
+- AND a relative markdown link into a missing `.cooper/archive/` MUST still be reported under `link/target-exists`.
+

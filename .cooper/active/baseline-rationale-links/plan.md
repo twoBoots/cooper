@@ -32,7 +32,8 @@
   - [x] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
 
 ## Phase 3: Track Completion
-- [ ] Task: Apply Spec Delta to `.cooper/specs/documentation/spec.md` and Open Pull Request
-  - [ ] Sub-task: Apply the `documentation` and `cli` Spec Deltas, enforcing Living Files Stand Alone
-  - [ ] Sub-task: Mark the track complete in `.cooper/tracks.md` and `metadata.json`
-  - [ ] Sub-task: Push and open a Pull Request against `main`
+- [x] Task: Apply Spec Delta to `.cooper/specs/documentation/spec.md` and Open Pull Request
+  - [x] Sub-task: Apply the `documentation` and `cli` Spec Deltas, enforcing Living Files Stand Alone
+  - [x] Sub-task: Mark the track complete in `.cooper/tracks.md` and `metadata.json`
+  - [x] Sub-task: Push and open a Pull Request against `main`
+    - Moving `.cooper/active/baseline-rationale-links/` to `.cooper/archive/` remains for the final pre-merge commit after approval.
