@@ -10,14 +10,14 @@
 6. **High Code Coverage:** Aim for >80% code coverage for all modules.
 7. **User Experience First:** Every decision should prioritize user experience and explicit requirements.
 8. **Non-Interactive & CI-Aware:** Prefer non-interactive commands. Use `CI=true` for watch-mode tools (tests, linters) to ensure single execution.
-9. **Upstream Architecture vs. Track Execution:** Major collaborative initiatives, epics, or cross-cutting architectural changes should first be planned and peer-reviewed upstream using `cooper-rfc`. Once approved and merged to `main`, decomposed child tracks registered in `.cooper/tracks.md` enter this Track Workflow for TDD implementation.
+9. **Upstream Architecture vs. Track Execution:** Major collaborative initiatives, epics, or cross-cutting architectural changes should first be planned and peer-reviewed upstream using `cooper-rfc`. Once approved and merged to `main`, decomposed child tracks (registered in `.cooper/tracks.md` in `full` mode) enter this Track Workflow for TDD implementation.
 10. **Living Files Stand Alone:** Files in `.cooper/definition/` and `.cooper/specs/` (at the repo root and in every barrel) MUST stand alone. `.cooper/active/` and `.cooper/archive/` are exempt.
     - **Forbidden:** Ticket, issue, PR, or track numbers; decision or open-question markers (numbered `D`, `DEC`, or `OQ` identifiers); and bare section numbers (section-symbol numbers or positional section references, including self-references - use exact heading names instead).
     - **Non-Requirement Exceptions (Outside Requirement Text and Scenario Steps Only):**
       1. **Rationale Links:** Link frozen archived tracks, approved or archived RFCs, or frozen macro contracts by file path and exact heading name (e.g. `.cooper/archive/<track_id>/design.md#<Heading Name>`).
       2. **Open Known Gaps:** Cite the tracking ticket while the gap is open; remove the entry once the ticket ships.
 
-12. **Repository Mode (`.cooper/config.json`):** Repositories operate in either `baseline` mode (default) or `full` mode (audit opt-in), declared in `.cooper/config.json` (`{"mode": "baseline"}` or `{"mode": "full"}`). In `baseline` mode, `.cooper/tracks.md` and `.cooper/archive/` do not live on `main`; track files remain on the track branch through review fixes and are deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`.
+11. **Repository Mode (`.cooper/config.json`):** Repositories operate in either `baseline` mode (default) or `full` mode (audit opt-in), declared in `.cooper/config.json` (`{"mode": "baseline"}` or `{"mode": "full"}`). In `baseline` mode, `.cooper/tracks.md` and `.cooper/archive/` do not live on `main`; track files remain on the track branch through review fixes and are deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`.
 
 ---
 
@@ -45,7 +45,7 @@
 │       ├── metadata.json          # Track metadata & status
 │       └── spec-deltas/           # Requirement diffs (+ added, - removed)
 │           └── auth-session/spec.md
-└── archive/                       # HISTORICAL COMPLETED TRACKS
+└── archive/                       # HISTORICAL COMPLETED TRACKS (full mode only)
     └── track_initial_setup_20260801/
 ```
 

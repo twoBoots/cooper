@@ -41,7 +41,7 @@ Cooper supports two repository modes configured in `.cooper/config.json`:
 
 ## 1. Architectural Initiative - `/cooper-rfc`
 When a proposed change may introduce large architecture modifications or affects multiple codeowners, start with an RFC:
-- Draft an architectural RFC in `.cooper/active/rfc-<name>/rfc.md`.
+- Draft an architectural RFC (in the Draft PR body in `baseline` mode, or in `.cooper/active/rfc-<name>/rfc.md` in `full` mode).
 - Open a **Draft Pull Request** early to gather stakeholder and peer feedback.
 - Once approved, run `/cooper-new-track` to break down work into focused tracks.
 
@@ -52,7 +52,7 @@ For single-capability features, bug fixes:
 - Spawn an isolated [Troop](https://twoboots.github.io/troop) worktree via `git agent-start <track_id>`.
 - Generate the **Proposal** (`proposal.md`), **Technical Design** (`design.md`), and **Spec Delta** (`spec-deltas/<capability>/spec.md`).
 - Formulate a TDD-enforced implementation plan (`plan.md`) with explicit phases and checkpoints.
-- Register the track in `.cooper/tracks.md`.
+- Register the track in `.cooper/tracks.md` (`full` mode only).
 
 ## 3. Implementation & TDD Loop - `/cooper-implement`
 Work strictly inside the dedicated [Troop](https://twoboots.github.io/troop) worktree (`.worktrees/<track_id>`):

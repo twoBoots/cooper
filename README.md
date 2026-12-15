@@ -69,10 +69,11 @@ your-project/
 │       ├── cooper-review/SKILL.md     # Code & spec delta review
 │       └── cooper-status/SKILL.md     # Worktrees & track overview
 ├── .cooper/
+│   ├── config.json                    # Repository mode: {"mode": "baseline"} (default) or {"mode": "full"}
 │   ├── index.md                       # Handshake index (Single Source of Truth)
 │   ├── COOPER.md                      # Cooper SDD reference manual & cheatsheet
 │   ├── TROOP.md                       # Troop worktree reference manual
-│   ├── tracks.md                      # Tracks Registry
+│   ├── tracks.md                      # Tracks Registry (full mode only)
 │   ├── definition/                    # Global project definitions (product.md, tech-stack.md, workflow.md)
 │   ├── code_styleguides/              # Language-specific conventions
 │   ├── specs/                         # LIVING CAPABILITY SPECS (OpenSpec Living Spec model)
@@ -83,7 +84,7 @@ your-project/
 │   │       ├── plan.md                # TDD-enforced, phase-checkpointed plan
 │   │       ├── metadata.json          # Track status metadata
 │   │       └── spec-deltas/           # Requirement diffs (+ added, - removed)
-│   └── archive/                       # HISTORICAL COMPLETED TRACKS
+│   └── archive/                       # HISTORICAL COMPLETED TRACKS (full mode only)
 ├── .worktrees/                        # Isolated Git worktrees for active tracks
 └── AGENTS.md                          # Universal agent guidelines
 ```

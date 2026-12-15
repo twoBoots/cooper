@@ -25,13 +25,13 @@ This document details the governance rationale, comparative advantages, and life
 
 ### 1. Prevents Premature Commit of Unapproved Specs & Tracks
 
-In Cooper SDD, `.cooper/tracks.md` on `main` is the **authoritative master registry** of approved and completed work.
+In `full` mode, `.cooper/tracks.md` on `main` is the **authoritative master registry** of approved and completed work (in `baseline` mode, approved child tracks are tracked in the RFC PR body and GitHub Issues/PRs rather than `.cooper/tracks.md`).
 
 During RFC review, reviewers and architects frequently refine the implementation strategy:
 > *"We shouldn't build Track 3 yet, and Track 1 should be split into two separate tracks to reduce delivery risk."*
 
 If an RFC were opened as a regular PR and merged early:
-* `.cooper/tracks.md` on `main` would become polluted with invalid, discarded, or misaligned track IDs.
+* `.cooper/tracks.md` on `main` (`full` mode) would become polluted with invalid, discarded, or misaligned track IDs.
 * Living capability specifications (`.cooper/specs/`) on `main` would reflect unapproved or rejected behavioral requirements.
 
 Keeping the RFC in **Draft** state ensures that the track breakdown and living spec deltas can adapt dynamically on the branch until full team consensus is achieved.
@@ -72,7 +72,7 @@ sequenceDiagram
 
     Note over Team, Main: Step 2: Approval, Registration & Graduation
     Team->>PR: Formal Review Approval (GitHub 'Approve')
-    Architect->>PR: Register finalized child tracks in .cooper/tracks.md
+    Architect->>PR: Register finalized child tracks in .cooper/tracks.md (full mode)
     Architect->>PR: Mark PR Ready for Review (gh pr ready)
     Team->>Main: Merge PR to main (Commits RFC & Track Registry)
 
@@ -98,7 +98,7 @@ The complete lifecycle from architectural conception to code execution follows s
 [4. Team Approval Received] ──► GitHub 'Approve' / maintainer sign-off
          │
          ▼
-[5. Finalize Tracks & Mark Ready] ──► Auto-register tracks in .cooper/tracks.md + gh pr ready
+[5. Finalize Tracks & Mark Ready] ──► Register tracks in .cooper/tracks.md (full mode) + gh pr ready
          │
          ▼
 [6. Maintainer Merges to main] ──► Downstream tracks unlocked for cooper-new-track & cooper-implement
@@ -108,14 +108,14 @@ The complete lifecycle from architectural conception to code execution follows s
 2. `gh pr create --draft` **Draft PR Submission**: The RFC branch is pushed, and a Draft PR is opened with the `rfc` label.
 3. **Collaborative Review & Feedback Synthesis**: The team reviews the design, and the agent synthesizes PR comments into revised RFC documents and living spec diffs.
 4. **Team Approval**: Once consensus is achieved and all open questions are resolved, reviewers approve the PR.
-5. `gh pr ready` **Track Registration & Graduation**: The finalized child tracks are appended to `.cooper/tracks.md`, and the PR is marked ready.
+5. `gh pr ready` **Track Registration & Graduation**: In `full` mode, the finalized child tracks are appended to `.cooper/tracks.md` (in `baseline` mode, the PR body reflects the finalized child tracks), and the PR is marked ready.
 6. **Merge to `main` & Track Execution**: A maintainer merges the PR into `main`. Downstream developers and agents can now pick up individual child tracks in their own isolated worktrees using `/cooper-new-track` and `/cooper-implement`.
 
 ## 4. Frequently Asked Questions
 
 ### What happens if an RFC is rejected or superseded?
-Because the RFC is in a Draft PR on an isolated branch, closing the PR cleanly abandons the proposal without requiring any Git reverts on `main`. Trunk's `.cooper/tracks.md` and `.cooper/specs/` remain completely untouched.
+Because the RFC is in a Draft PR on an isolated branch, closing the PR cleanly abandons the proposal without requiring any Git reverts on `main`. Trunk's `.cooper/specs/` (and `.cooper/tracks.md` in `full` mode) remain completely untouched.
 
 ### What if child track scopes change during review?
-Child tracks are only registered in `.cooper/tracks.md` *after* team approval is granted in Step 5. Prior to that, tracks in `tracks-breakdown.md` can be split, merged, reordered, or deleted freely without polluting the master track registry.
+Child tracks are only registered in `.cooper/tracks.md` (`full` mode) *after* team approval is granted in Step 5. Prior to that, tracks in `tracks-breakdown.md` (or the Draft PR body in `baseline` mode) can be split, merged, reordered, or deleted freely without polluting the master track registry.
 
