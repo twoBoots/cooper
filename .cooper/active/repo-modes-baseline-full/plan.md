@@ -27,18 +27,18 @@
   - [x] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
 
 ## Phase 3: Cooper Skills & Skill Parity Tests
-- [~] Task: Skill Tests for Mode Awareness (`cmd/skills_test.go`)
-  - [ ] Sub-task: Write tests in `cmd/skills_test.go` verifying mode configuration in `cooper-setup`, PR rationale distillation and final-commit cleanup in `cooper-review`, Draft PR RFC behaviour in `cooper-rfc`, and `.agents/skills` parity (Red)
-  - [ ] Sub-task: Update all 6 skills in `skills/cooper-*/SKILL.md` (`cooper-setup`, `cooper-new-track`, `cooper-implement`, `cooper-review`, `cooper-rfc`, `cooper-status`) for `baseline` and `full` modes (Green)
-  - [ ] Sub-task: Mirror updated skills to `.agents/skills/cooper-*/SKILL.md` and verify `go test ./cmd/...` passes (Refactor)
-- [ ] Task: Phase 3 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `go test -race -cover ./...`
-  - [ ] Sub-task: Present manual verification plan and obtain user approval
-  - [ ] Sub-task: Commit Phase 3 checkpoint with verification Git Note and push
+- [x] Task: Skill Tests for Mode Awareness (`cmd/skills_test.go`) (93713ee)
+  - [x] Sub-task: Write tests in `cmd/skills_test.go` verifying mode configuration in `cooper-setup`, PR rationale distillation and final-commit cleanup in `cooper-review`, Draft PR RFC behaviour in `cooper-rfc`, and `.agents/skills` parity (Red)
+  - [x] Sub-task: Update all 6 skills in `skills/cooper-*/SKILL.md` (`cooper-setup`, `cooper-new-track`, `cooper-implement`, `cooper-review`, `cooper-rfc`, `cooper-status`) for `baseline` and `full` modes (Green)
+  - [x] Sub-task: Mirror updated skills to `.agents/skills/cooper-*/SKILL.md` and verify `go test ./cmd/...` passes (Refactor)
+- [x] Task: Phase 3 Verification & Checkpoint [checkpoint: cce6ef7]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `go test -race -cover ./...`
+  - [x] Sub-task: Present manual verification plan and obtain user approval
+  - [x] Sub-task: Commit Phase 3 checkpoint with verification Git Note and push
 
 ## Phase 4: Workflow Templates & Documentation
-- [ ] Task: Workflow & Reference Docs Update
+- [~] Task: Workflow & Reference Docs Update
   - [ ] Sub-task: Update docs test assertions (`tests/docs-workflow.test.mjs`, `tests/docs-guides.test.mjs`) to verify `baseline` vs `full` mode documentation and pre-merge spec-delta finalisation (Red)
   - [ ] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, `.cooper/COOPER.md`, `AGENTS.template.md`, `README.md`, `docs/guide/workflow.md`, and `docs/rfc-draft-prs.md` (Green)
   - [ ] Sub-task: Verify `npm test`, `go test ./...`, and `cooper validate` all pass cleanly (Refactor)
