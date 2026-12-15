@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/twoBoots/cooper/internal/validator"
 )
 
 const installScript = "../install.sh"
@@ -378,4 +380,184 @@ setup_claude_bridge
 	if strings.Count(string(data2), "@AGENTS.md") != 1 {
 		t.Errorf("expected exactly one '@AGENTS.md' occurrence, got: %s", string(data2))
 	}
+}
+
+func TestInstallScript_ParseInstallArgs(t *testing.T) {
+	bash := requireBash(t)
+	scriptPath, err := filepath.Abs(installScript)
+	if err != nil {
+		t.Fatalf("failed resolving install.sh: %v", err)
+	}
+
+	t.Run("defaults to baseline mode", func(t *testing.T) {
+		program := `
+set -e
+export COOPER_INSTALL_LIB_ONLY=1
+. "` + scriptPath + `"
+parse_install_args
+echo "MODE=$COOPER_MODE"
+`
+		out, err := exec.Command(bash, "-c", program).CombinedOutput()
+		if err != nil {
+			t.Fatalf("parse_install_args failed: %v\n%s", err, out)
+		}
+		if !strings.Contains(string(out), "MODE=baseline") {
+			t.Errorf("expected MODE=baseline, got:\n%s", out)
+		}
+	})
+
+	t.Run("accepts --mode full and target dir", func(t *testing.T) {
+		program := `
+set -e
+export COOPER_INSTALL_LIB_ONLY=1
+. "` + scriptPath + `"
+parse_install_args --mode full /tmp/example-repo
+echo "MODE=$COOPER_MODE"
+echo "DIR=$TARGET_DIR"
+`
+		out, err := exec.Command(bash, "-c", program).CombinedOutput()
+		if err != nil {
+			t.Fatalf("parse_install_args failed: %v\n%s", err, out)
+		}
+		if !strings.Contains(string(out), "MODE=full") || !strings.Contains(string(out), "DIR=/tmp/example-repo") {
+			t.Errorf("unexpected output:\n%s", out)
+		}
+	})
+
+	t.Run("rejects invalid mode", func(t *testing.T) {
+		program := `
+set -e
+export COOPER_INSTALL_LIB_ONLY=1
+. "` + scriptPath + `"
+parse_install_args --mode bogus
+`
+		out, err := exec.Command(bash, "-c", program).CombinedOutput()
+		if err == nil {
+			t.Fatalf("expected non-zero exit for invalid mode, got success:\n%s", out)
+		}
+		if !strings.Contains(string(out), "baseline") || !strings.Contains(string(out), "full") {
+			t.Errorf("expected error to list supported modes (baseline, full), got:\n%s", out)
+		}
+	})
+}
+
+func TestInstallScript_ScaffoldModeFiles(t *testing.T) {
+	bash := requireBash(t)
+	scriptPath, err := filepath.Abs(installScript)
+	if err != nil {
+		t.Fatalf("failed resolving install.sh: %v", err)
+	}
+
+	prepareBaseTree := func(t *testing.T) string {
+		t.Helper()
+		target := t.TempDir()
+		for _, rel := range []string{
+			".cooper/definition/product.md",
+			".cooper/definition/product-guidelines.md",
+			".cooper/definition/tech-stack.md",
+			".cooper/definition/workflow.md",
+			".cooper/code_styleguides/go.md",
+			".cooper/specs/sample/spec.md",
+			".agents/skills/cooper-setup/SKILL.md",
+		} {
+			full := filepath.Join(target, rel)
+			if err := os.MkdirAll(filepath.Dir(full), 0755); err != nil {
+				t.Fatalf("mkdir %s: %v", rel, err)
+			}
+			content := "# Stub\n"
+			if strings.HasSuffix(rel, "spec.md") {
+				content = "# Capability Specification: Sample\n\n## Requirements\n\n### Requirement: Sample\nThe system SHALL work.\n\n#### Scenario: Works\n- GIVEN input\n- WHEN invoked\n- THEN it succeeds.\n"
+			}
+			if err := os.WriteFile(full, []byte(content), 0644); err != nil {
+				t.Fatalf("write %s: %v", rel, err)
+			}
+		}
+		return target
+	}
+
+	t.Run("baseline mode writes config.json, omits tracks.md/archive, and validates cleanly", func(t *testing.T) {
+		target := prepareBaseTree(t)
+		program := `
+set -e
+export COOPER_INSTALL_LIB_ONLY=1
+. "` + scriptPath + `"
+cd "` + target + `"
+scaffold_cooper_mode_files "baseline"
+`
+		if out, err := exec.Command(bash, "-c", program).CombinedOutput(); err != nil {
+			t.Fatalf("scaffold_cooper_mode_files baseline failed: %v\n%s", err, out)
+		}
+
+		cfgBytes, err := os.ReadFile(filepath.Join(target, ".cooper", "config.json"))
+		if err != nil {
+			t.Fatalf("missing .cooper/config.json: %v", err)
+		}
+		if !strings.Contains(string(cfgBytes), `"baseline"`) {
+			t.Errorf("expected baseline in config.json, got: %s", string(cfgBytes))
+		}
+		if _, err := os.Stat(filepath.Join(target, ".cooper", "tracks.md")); !os.IsNotExist(err) {
+			t.Errorf("expected .cooper/tracks.md not to exist in baseline mode")
+		}
+		if _, err := os.Stat(filepath.Join(target, ".cooper", "archive")); !os.IsNotExist(err) {
+			t.Errorf("expected .cooper/archive not to exist in baseline mode")
+		}
+		indexBytes, err := os.ReadFile(filepath.Join(target, ".cooper", "index.md"))
+		if err != nil {
+			t.Fatalf("missing .cooper/index.md: %v", err)
+		}
+		if strings.Contains(string(indexBytes), "tracks.md") || strings.Contains(string(indexBytes), "./archive/") {
+			t.Errorf("baseline index.md should not link tracks.md or archive/: %s", string(indexBytes))
+		}
+
+		errs, err := validator.ValidateRepository(target)
+		if err != nil {
+			t.Fatalf("ValidateRepository error: %v", err)
+		}
+		if len(errs) != 0 {
+			t.Fatalf("expected 0 validation errors on baseline scaffold, got: %+v", errs)
+		}
+	})
+
+	t.Run("full mode writes config.json, creates tracks.md and archive, and validates cleanly", func(t *testing.T) {
+		target := prepareBaseTree(t)
+		program := `
+set -e
+export COOPER_INSTALL_LIB_ONLY=1
+. "` + scriptPath + `"
+cd "` + target + `"
+scaffold_cooper_mode_files "full"
+`
+		if out, err := exec.Command(bash, "-c", program).CombinedOutput(); err != nil {
+			t.Fatalf("scaffold_cooper_mode_files full failed: %v\n%s", err, out)
+		}
+
+		cfgBytes, err := os.ReadFile(filepath.Join(target, ".cooper", "config.json"))
+		if err != nil {
+			t.Fatalf("missing .cooper/config.json: %v", err)
+		}
+		if !strings.Contains(string(cfgBytes), `"full"`) {
+			t.Errorf("expected full in config.json, got: %s", string(cfgBytes))
+		}
+		if _, err := os.Stat(filepath.Join(target, ".cooper", "tracks.md")); err != nil {
+			t.Errorf("expected .cooper/tracks.md to exist in full mode: %v", err)
+		}
+		if info, err := os.Stat(filepath.Join(target, ".cooper", "archive")); err != nil || !info.IsDir() {
+			t.Errorf("expected .cooper/archive directory to exist in full mode: %v", err)
+		}
+		indexBytes, err := os.ReadFile(filepath.Join(target, ".cooper", "index.md"))
+		if err != nil {
+			t.Fatalf("missing .cooper/index.md: %v", err)
+		}
+		if !strings.Contains(string(indexBytes), "tracks.md") || !strings.Contains(string(indexBytes), "./archive/") {
+			t.Errorf("full index.md should link tracks.md and archive/: %s", string(indexBytes))
+		}
+
+		errs, err := validator.ValidateRepository(target)
+		if err != nil {
+			t.Fatalf("ValidateRepository error: %v", err)
+		}
+		if len(errs) != 0 {
+			t.Fatalf("expected 0 validation errors on full scaffold, got: %+v", errs)
+		}
+	})
 }
