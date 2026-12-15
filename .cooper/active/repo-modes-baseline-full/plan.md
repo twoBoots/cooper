@@ -16,18 +16,18 @@
   - [x] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
 
 ## Phase 2: Installer Mode Scaffolding (`install.sh`)
-- [~] Task: Mode Flag Parsing & Scaffolding Helper (`install.sh`, `cmd/installer_test.go`)
-  - [ ] Sub-task: Write tests in `cmd/installer_test.go` covering default `baseline` mode (writes `.cooper/config.json`, omits `tracks.md` and `archive/`, clean `index.md`), `--mode full` opt-in, invalid `--mode` rejection, and `cooper validate` passing on both freshly scaffolded layouts (Red)
-  - [ ] Sub-task: Implement `--mode baseline|full` argument parsing and `scaffold_cooper_mode_files` helper in `install.sh` (Green)
-  - [ ] Sub-task: Refactor and verify `bash -n install.sh` and `go test ./cmd/...` pass (Refactor)
-- [ ] Task: Phase 2 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `go test -race -cover ./...`
-  - [ ] Sub-task: Present manual verification plan and obtain user approval
-  - [ ] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
+- [x] Task: Mode Flag Parsing & Scaffolding Helper (`install.sh`, `cmd/installer_test.go`) (bce01d1)
+  - [x] Sub-task: Write tests in `cmd/installer_test.go` covering default `baseline` mode (writes `.cooper/config.json`, omits `tracks.md` and `archive/`, clean `index.md`), `--mode full` opt-in, invalid `--mode` rejection, and `cooper validate` passing on both freshly scaffolded layouts (Red)
+  - [x] Sub-task: Implement `--mode baseline|full` argument parsing and `scaffold_cooper_mode_files` helper in `install.sh` (Green)
+  - [x] Sub-task: Refactor and verify `bash -n install.sh` and `go test ./cmd/...` pass (Refactor)
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: 1883b64]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `go test -race -cover ./...`
+  - [x] Sub-task: Present manual verification plan and obtain user approval
+  - [x] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
 
 ## Phase 3: Cooper Skills & Skill Parity Tests
-- [ ] Task: Skill Tests for Mode Awareness (`cmd/skills_test.go`)
+- [~] Task: Skill Tests for Mode Awareness (`cmd/skills_test.go`)
   - [ ] Sub-task: Write tests in `cmd/skills_test.go` verifying mode configuration in `cooper-setup`, PR rationale distillation and final-commit cleanup in `cooper-review`, Draft PR RFC behaviour in `cooper-rfc`, and `.agents/skills` parity (Red)
   - [ ] Sub-task: Update all 6 skills in `skills/cooper-*/SKILL.md` (`cooper-setup`, `cooper-new-track`, `cooper-implement`, `cooper-review`, `cooper-rfc`, `cooper-status`) for `baseline` and `full` modes (Green)
   - [ ] Sub-task: Mirror updated skills to `.agents/skills/cooper-*/SKILL.md` and verify `go test ./cmd/...` passes (Refactor)
