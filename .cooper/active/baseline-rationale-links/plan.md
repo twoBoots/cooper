@@ -1,0 +1,32 @@
+# Implementation Plan: Mode-Aware Rationale Links
+
+## Phase 1: Validator Regression Coverage
+- [ ] Task: Commit Permalink Rationale Links Pass Validation (`internal/validator/link_auditor_test.go`, `internal/validator/code_path_auditor_test.go`)
+  - [ ] Sub-task: Write tests: an `https://` commit permalink rationale link raises no `link/target-exists` error; a relative `.cooper/archive/` link with no archive directory is reported; a backticked commit permalink in a skill raises no `link/code-path-exists` error (Red, or characterisation if already green)
+  - [ ] Sub-task: Change validator code only if a test fails (Green)
+  - [ ] Sub-task: Refactor and verify `go test -cover ./internal/validator/...` stays >80% (Refactor)
+- [ ] Task: Phase 1 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run `go test -race -cover ./...` and `go vet ./...`
+  - [ ] Sub-task: Present manual verification plan and record the outcome
+  - [ ] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
+
+## Phase 2: Mode-Aware Wording in Workflow, Templates, and Skills
+- [ ] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`)
+  - [ ] Sub-task: Write `TestSkills_RationaleLinksAreModeAware` and `TestWorkflow_RationaleLinksAreModeAwareAndInParity` (Red)
+- [ ] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`)
+  - [ ] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
+- [ ] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`)
+  - [ ] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
+  - [ ] Sub-task: Verify `.agents/skills/` matches `skills/` and run `go test ./cmd/...` (Refactor)
+- [ ] Task: Phase 2 Verification & Checkpoint
+  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [ ] Sub-task: Run `go test -race -cover ./...`, `go vet ./...`, `CI=true npm test`, and `go run . validate`
+  - [ ] Sub-task: Present manual verification plan and record the outcome
+  - [ ] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
+
+## Phase 3: Track Completion
+- [ ] Task: Apply Spec Delta to `.cooper/specs/documentation/spec.md` and Open Pull Request
+  - [ ] Sub-task: Apply the `documentation` and `cli` Spec Deltas, enforcing Living Files Stand Alone
+  - [ ] Sub-task: Mark the track complete in `.cooper/tracks.md` and `metadata.json`
+  - [ ] Sub-task: Push and open a Pull Request against `main`
