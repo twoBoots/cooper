@@ -131,6 +131,14 @@ func isAuditableRepositoryPath(candidate string) bool {
 		return false
 	}
 
+	// Mode-optional Cooper paths (.cooper/tracks.md is absent in baseline mode;
+	// .cooper/config.json is optional in legacy repositories) are legitimately
+	// cited by skills and reference docs in both modes.
+	normalized := strings.TrimPrefix(candidate, "./")
+	if normalized == ".cooper/tracks.md" || normalized == ".cooper/config.json" {
+		return false
+	}
+
 	// Only documentation extensions are audited.
 	lower := strings.ToLower(candidate)
 	for _, ext := range auditableExtensions {

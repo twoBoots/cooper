@@ -84,4 +84,21 @@ test('All local markdown links in docs/ resolve to existing files', () => {
   }
 });
 
+test('Workflow docs and templates document baseline and full repository modes', () => {
+  const files = [
+    'docs/guide/workflow.md',
+    '.cooper/definition/workflow.md',
+    'templates/workflow.md',
+    '.cooper/COOPER.md',
+  ];
+
+  for (const rel of files) {
+    const full = path.join(repoRoot, rel);
+    const content = fs.readFileSync(full, 'utf8');
+    assert.ok(content.includes('.cooper/config.json'), `${rel} must document .cooper/config.json`);
+    assert.ok(content.includes('baseline'), `${rel} must document baseline mode`);
+    assert.ok(content.includes('full'), `${rel} must document full mode`);
+  }
+});
+
 

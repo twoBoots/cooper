@@ -123,7 +123,7 @@ In `baseline` mode (default), omit the `Tracks` section and do not create `.coop
 - [Agent Skills](../.agents/skills/)
 ```
 
-In `full` mode, include the `Tracks` section linking `./tracks.md`, `./active/`, and `./archive/`, and initialize `.cooper/tracks.md` (Tracks Registry) if not present.
+In `full` mode, include the `Tracks` section linking `.cooper/tracks.md`, `.cooper/active/`, and `.cooper/archive/`, and initialize `.cooper/tracks.md` (Tracks Registry) if not present.
 
 ---
 
