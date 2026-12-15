@@ -1,8 +1,8 @@
 # Implementation Plan: Reuse Before Building
 
 ## Phase 1: Workflow Policy & Tech Stack Template
-- [ ] Task: Add Reuse Before Building to Workflow Policy and Preferred Libraries to Tech Stack Template
-  - [ ] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse Before Building` (lookup order, transitive dependency exclusion, tech-stack change rule) in `templates/workflow.md` and `.cooper/definition/workflow.md`, and the optional `Preferred Libraries` section in `templates/tech-stack.md` and `.cooper/definition/tech-stack.md` (Red)
+- [~] Task: Add Reuse Before Building to Workflow Policy and Preferred Libraries to Tech Stack Template
+  - [~] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse Before Building` (lookup order, transitive dependency exclusion, tech-stack change rule) in `templates/workflow.md` and `.cooper/definition/workflow.md`, and the optional `Preferred Libraries` section in `templates/tech-stack.md` and `.cooper/definition/tech-stack.md` (Red)
   - [ ] Sub-task: Update `templates/workflow.md`, `.cooper/definition/workflow.md`, `templates/tech-stack.md`, and `.cooper/definition/tech-stack.md` to satisfy the new tests (Green)
   - [ ] Sub-task: Verify formatting, Living Files Stand Alone compliance, `go test ./...`, and `go run . validate` (Refactor)
 - [ ] Task: Phase 1 Verification & Checkpoint
