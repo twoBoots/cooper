@@ -1,0 +1,23 @@
+# Implementation Plan: Reuse Before Building
+
+## Phase 1: Workflow Policy & Tech Stack Template
+- [ ] Task: Add Reuse Before Building to Workflow Policy and Preferred Libraries to Tech Stack Template
+  - [ ] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse Before Building` (lookup order, transitive dependency exclusion, tech-stack change rule) in `templates/workflow.md` and `.cooper/definition/workflow.md`, and the optional `Preferred Libraries` section in `templates/tech-stack.md` and `.cooper/definition/tech-stack.md` (Red)
+  - [ ] Sub-task: Update `templates/workflow.md`, `.cooper/definition/workflow.md`, `templates/tech-stack.md`, and `.cooper/definition/tech-stack.md` to satisfy the new tests (Green)
+  - [ ] Sub-task: Verify formatting, Living Files Stand Alone compliance, `go test ./...`, and `go run . validate` (Refactor)
+- [ ] Task: Phase 1 Verification & Checkpoint
+  - [ ] Sub-task: Synchronize rules (`git fetch origin main`)
+  - [ ] Sub-task: Run full automated test suites (`go test ./...`, `go run . validate`, `CI=true npm test`)
+  - [ ] Sub-task: Present manual verification plan and await user confirmation
+  - [ ] Sub-task: Commit phase checkpoint with Git Note and push (`git push origin reuse-before-building`)
+
+## Phase 2: Agent Skill Instructions (`cooper-new-track` & `cooper-review`)
+- [ ] Task: Enforce Reuse Check in Planning and Review Skills (`skills/` & `.agents/skills/`)
+  - [ ] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse check` and `Reuse check: none` requirements in `skills/cooper-new-track/SKILL.md` and Reuse check diff verification in `skills/cooper-review/SKILL.md` (Red)
+  - [ ] Sub-task: Update `skills/cooper-new-track/SKILL.md` and `skills/cooper-review/SKILL.md` and mirror byte-for-byte to `.agents/skills/cooper-new-track/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` (Green)
+  - [ ] Sub-task: Verify skill parity, heading hierarchy (`### N.M`), required mandates, code-path validator (`go run . validate`), and full test suites (`go test ./...`, `CI=true npm test`) (Refactor)
+- [ ] Task: Phase 2 Verification & Checkpoint
+  - [ ] Sub-task: Synchronize rules (`git fetch origin main`)
+  - [ ] Sub-task: Run full automated test suites (`go test ./...`, `go run . validate`, `CI=true npm test`)
+  - [ ] Sub-task: Present manual verification plan and await user confirmation
+  - [ ] Sub-task: Commit phase checkpoint with Git Note and push (`git push origin reuse-before-building`)
