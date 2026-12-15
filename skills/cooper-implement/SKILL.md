@@ -66,9 +66,9 @@ For each task:
 5. **Code Commit:**
    - Stage code changes (excluding `plan.md`).
    - Commit with conventional message: `feat(<scope>): <description>` or `fix(<scope>): <description>`.
-6. **Task Summary Git Note (Optional in `baseline` mode):**
+6. **Task Summary Git Note:**
    - Capture commit hash (`git log -1 --format="%H"`).
-   - Attach summary note as local scratch (in `baseline` mode, notes are optional and only survive merge commits if `refs/notes/*` is pushed; they are dropped on squash or rebase merge):
+   - Attach summary note:
      ```bash
      git notes add -m "Task: <task_name>\nScope: <files_changed>\nSummary: <details>" <commit_hash>
      ```

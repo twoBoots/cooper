@@ -184,7 +184,6 @@ func TestSkills_DocumentBaselineAndFullModes(t *testing.T) {
 			"full",
 		},
 		"cooper-new-track": {
-			".cooper/config.json",
 			"baseline",
 			"full",
 		},
