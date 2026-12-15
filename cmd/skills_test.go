@@ -287,3 +287,33 @@ func TestTechStack_DocumentsPreferredLibrariesSlot(t *testing.T) {
 		}
 	}
 }
+
+func TestSkills_DocumentReuseBeforeBuilding(t *testing.T) {
+	expectations := map[string][]string{
+		"cooper-new-track": {
+			"Reuse check",
+			"Reuse check: none",
+			"preferred libraries",
+			"declared dependencies",
+			"transitive",
+			"tech-stack change",
+		},
+		"cooper-review": {
+			"Reuse Before Building",
+			"Reuse check",
+			"preferred librar",
+			"declared dependenc",
+			"transitive",
+		},
+	}
+
+	for skill, needles := range expectations {
+		content := readSkill(t, skill)
+		lower := strings.ToLower(content)
+		for _, needle := range needles {
+			if !strings.Contains(lower, strings.ToLower(needle)) {
+				t.Errorf("skills/%s/SKILL.md missing Reuse Before Building requirement %q", skill, needle)
+			}
+		}
+	}
+}
