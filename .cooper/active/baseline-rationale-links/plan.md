@@ -19,9 +19,9 @@
 - [x] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`) (7c0e8fa)
   - [x] Sub-task: Write `TestSkills_RationaleLinksAreModeAware` and `TestWorkflow_RationaleLinksAreModeAwareAndInParity` (Red)
     - 13 assertions failed against the old wording.
-- [~] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`)
-  - [ ] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
-- [ ] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`)
+- [x] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`) (4ce2477)
+  - [x] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
+- [~] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`)
   - [ ] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
   - [ ] Sub-task: Verify `.agents/skills/` matches `skills/` and run `go test ./cmd/...` (Refactor)
 - [ ] Task: Phase 2 Verification & Checkpoint
