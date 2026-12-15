@@ -66,6 +66,10 @@ Analyze the implementation against:
 5. **Living Files Stand Alone Compliance:**
    - Verify touched files in `.cooper/definition/`, `.cooper/specs/` (root and barrels), and `.cooper/active/<track_id>/spec-deltas/` contain no ticket/issue/PR/track numbers, decision or open-question markers (`D14`, `DEC-1`, `OQ-4`), or bare section numbers (`§4.2`, `section 3`, including self-references - use exact heading names instead).
    - Confirm rationale links to frozen archived tracks, approved/archived RFCs, or frozen macro contracts (file path + heading name) and open known-gap tickets sit outside requirement text and scenario steps.
+6. **Reuse Before Building Compliance:**
+   - Check every new helper, composable, hook, component, or utility introduced in the diff against the `Reuse check` section of `.cooper/active/<track_id>/design.md`.
+   - Verify each new helper does not duplicate an existing codebase module (in the barrel or a shared workspace package), a listed preferred library in `tech-stack.md`, or a declared dependency in the project manifest.
+   - Flag any new helper omitted from the `Reuse check` (including diffs that introduce helpers when `design.md` states `Reuse check: none`), any import of an undeclared transitive dependency, or any newly added or declared dependency not documented as a tech-stack change in `tech-stack.md`.
 
 ---
 
@@ -82,6 +86,7 @@ Present findings in the following format:
 ## Verification Matrix
 - [ ] **Spec Delta Compliance**: [Pass/Fail/Partial] - [Notes]
 - [ ] **Styleguide Compliance**: [Pass/Fail]
+- [ ] **Reuse Check**: [Pass/Fail/N/A] - [Notes]
 - [ ] **Test Coverage (>80%)**: [Pass/Fail] - [Coverage %]
 - [ ] **Test Results**: [Passed/Failed] - [Summary]
 

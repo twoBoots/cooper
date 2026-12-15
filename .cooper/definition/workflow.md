@@ -21,6 +21,12 @@
 13. **Repository Mode (`.cooper/config.json`):** Repositories operate in either `baseline` mode (default) or `full` mode (audit opt-in), declared in `.cooper/config.json` (`{"mode": "baseline"}` or `{"mode": "full"}`):
     - **`baseline` (default):** Only baseline definitions and living specs live on `main` (no `.cooper/archive/` or `.cooper/tracks.md`). Track files are committed on the track branch for remote backup, handoff, and review fixes, then deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`.
     - **`full` (audit opt-in):** Retains `.cooper/archive/` and `.cooper/tracks.md` on `main` for regulated or no-PR workflows requiring a permanent in-repo audit trail.
+14. **Reuse Before Building:** Before writing a new helper, composable, hook, component, or utility, check in this order and take the first that does the job:
+    1. **The codebase:** an existing module in the barrel or a shared workspace package that already does it, or does it with a small extension.
+    2. **The barrel's preferred libraries:** the libraries its `tech-stack.md` names for this concern (skip when `Preferred Libraries` is empty).
+    3. **A declared dependency:** a package already in the project's manifest (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, or language equivalent) that implements it. A transitive dependency does not count until it is declared, and declaring it is a tech-stack change.
+
+    Only when none fits does the track write its own, and `design.md` explains why each option did not fit. Adding a new dependency is a tech-stack change.
 
 ---
 

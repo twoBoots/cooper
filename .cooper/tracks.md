@@ -70,6 +70,10 @@ All active and completed Cooper tracks are registered below.
   - Worktree: `.worktrees/repo-modes-baseline-full`
   - Link: [.cooper/active/repo-modes-baseline-full/index.md](.cooper/active/repo-modes-baseline-full/index.md)
 
+- [x] **Track: Reuse Before Building** (`reuse-before-building`)
+  - Worktree: `.worktrees/reuse-before-building`
+  - Link: [.cooper/active/reuse-before-building/index.md](.cooper/active/reuse-before-building/index.md)
+
 
 
 

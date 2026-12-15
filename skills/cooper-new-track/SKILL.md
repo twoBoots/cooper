@@ -70,6 +70,7 @@ Inside the worktree at `.cooper/active/<track_id>/` (using native file tools lik
 
 1. **`proposal.md`**: High-level rationale, user benefit, and scope boundaries.
 2. **`design.md`**: Architecture decisions, component breakdown, data models, and API contracts.
+   - **Reuse check:** Include a `Reuse check` section listing, for each new helper, composable, hook, component, or utility the track introduces, what the three sources offer in order — (1) the codebase (an existing barrel module or shared workspace package), (2) the barrel's preferred libraries named in `tech-stack.md` (skip when empty), and (3) declared dependencies in the project manifest (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, or language equivalent) — and why each did not fit. Transitive dependencies do not count until declared, and declaring or adding a dependency is a tech-stack change. A track that adds no new helpers writes a single line: `Reuse check: none`.
 3. **`spec-deltas/<capability>/spec.md`**:
    - Requirement diffs using standard GIVEN/WHEN/THEN syntax:
      - Lines prefixed with `+` for added requirements/scenarios.
