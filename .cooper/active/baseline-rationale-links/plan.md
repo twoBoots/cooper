@@ -8,14 +8,15 @@
     - No change needed: both link rules already skip URLs.
   - [x] Sub-task: Refactor and verify `go test -cover ./internal/validator/...` stays >80% (Refactor)
     - Coverage 94.9%.
-- [ ] Task: Phase 1 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `go test -race -cover ./...` and `go vet ./...`
-  - [ ] Sub-task: Present manual verification plan and record the outcome
-  - [ ] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 6586ddb]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `go test -race -cover ./...` and `go vet ./...`
+  - [x] Sub-task: Present manual verification plan and record the outcome
+    - Not requested interactively: unattended run, human verification in PR review.
+  - [x] Sub-task: Commit Phase 1 checkpoint with verification Git Note and push
 
 ## Phase 2: Mode-Aware Wording in Workflow, Templates, and Skills
-- [ ] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`)
+- [~] Task: Parity Tests for Mode-Aware Rationale Links (`cmd/skills_test.go`)
   - [ ] Sub-task: Write `TestSkills_RationaleLinksAreModeAware` and `TestWorkflow_RationaleLinksAreModeAwareAndInParity` (Red)
 - [ ] Task: Update Workflow and Template (`.cooper/definition/workflow.md`, `templates/workflow.md`)
   - [ ] Sub-task: Replace the Rationale Links exception with the two-mode wording, identical in both files (Green)
