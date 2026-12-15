@@ -69,3 +69,31 @@ func inferRepoMode(cooperDir string) string {
 	}
 	return RepoModeBaseline
 }
+
+// ValidateBaselineCleanliness checks that baseline mode repositories do not
+// carry .cooper/tracks.md or .cooper/archive/ artefacts.
+func ValidateBaselineCleanliness(cooperDir string) []ValidationError {
+	var errs []ValidationError
+
+	tracksPath := filepath.Join(cooperDir, "tracks.md")
+	if _, err := os.Stat(tracksPath); err == nil {
+		errs = append(errs, ValidationError{
+			File:    tracksPath,
+			Line:    1,
+			Message: "tracks.md is not permitted in baseline mode (remove it or switch .cooper/config.json to full mode)",
+			Rule:    "baseline/no-tracks-registry",
+		})
+	}
+
+	archivePath := filepath.Join(cooperDir, "archive")
+	if info, err := os.Stat(archivePath); err == nil && info.IsDir() {
+		errs = append(errs, ValidationError{
+			File:    archivePath,
+			Line:    1,
+			Message: ".cooper/archive/ is not permitted in baseline mode (remove it or switch .cooper/config.json to full mode)",
+			Rule:    "baseline/no-archive-dir",
+		})
+	}
+
+	return errs
+}
