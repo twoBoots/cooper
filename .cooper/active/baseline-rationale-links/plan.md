@@ -24,11 +24,12 @@
 - [x] Task: Update Skills (`skills/cooper-new-track`, `cooper-rfc`, `cooper-implement`, `cooper-review`, `cooper-setup`) (2e8dfbd)
   - [x] Sub-task: Add the shared `baseline` clause, the review check, and the `cooper-setup` audit and migration steps (Green)
   - [x] Sub-task: Verify `.agents/skills/` matches `skills/` and run `go test ./cmd/...` (Refactor)
-- [ ] Task: Phase 2 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `go test -race -cover ./...`, `go vet ./...`, `CI=true npm test`, and `go run . validate`
-  - [ ] Sub-task: Present manual verification plan and record the outcome
-  - [ ] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: 53a4bc8]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `go test -race -cover ./...`, `go vet ./...`, `CI=true npm test`, and `go run . validate`
+  - [x] Sub-task: Present manual verification plan and record the outcome
+    - Not requested interactively: unattended run, human verification in PR review.
+  - [x] Sub-task: Commit Phase 2 checkpoint with verification Git Note and push
 
 ## Phase 3: Track Completion
 - [ ] Task: Apply Spec Delta to `.cooper/specs/documentation/spec.md` and Open Pull Request
