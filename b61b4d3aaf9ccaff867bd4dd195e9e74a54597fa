@@ -1,0 +1,3 @@
+Task: Commit Permalink Rationale Links Pass Validation
+Scope: internal/validator/link_auditor_test.go, internal/validator/code_path_auditor_test.go
+Summary: Added characterisation tests. An https commit permalink rationale link passes link/target-exists and link/code-path-exists, a baseline repository citing one validates cleanly, and a relative .cooper/archive/ link with no archive is still reported. All four passed on first run, so no validator change was needed: both link rules already skip URLs.
