@@ -12,11 +12,11 @@
   - [x] Sub-task: Commit phase checkpoint with Git Note and push (`git push origin reuse-before-building`)
 
 ## Phase 2: Agent Skill Instructions (`cooper-new-track` & `cooper-review`)
-- [~] Task: Enforce Reuse Check in Planning and Review Skills (`skills/` & `.agents/skills/`)
-  - [~] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse check` and `Reuse check: none` requirements in `skills/cooper-new-track/SKILL.md` and Reuse check diff verification in `skills/cooper-review/SKILL.md` (Red)
-  - [ ] Sub-task: Update `skills/cooper-new-track/SKILL.md` and `skills/cooper-review/SKILL.md` and mirror byte-for-byte to `.agents/skills/cooper-new-track/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` (Green)
-  - [ ] Sub-task: Verify skill parity, heading hierarchy (`### N.M`), required mandates, code-path validator (`go run . validate`), and full test suites (`go test ./...`, `CI=true npm test`) (Refactor)
-- [ ] Task: Phase 2 Verification & Checkpoint
+- [x] Task: Enforce Reuse Check in Planning and Review Skills (`skills/` & `.agents/skills/`) (fbff785)
+  - [x] Sub-task: Write failing Go tests in `cmd/skills_test.go` asserting `Reuse check` and `Reuse check: none` requirements in `skills/cooper-new-track/SKILL.md` and Reuse check diff verification in `skills/cooper-review/SKILL.md` (Red)
+  - [x] Sub-task: Update `skills/cooper-new-track/SKILL.md` and `skills/cooper-review/SKILL.md` and mirror byte-for-byte to `.agents/skills/cooper-new-track/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` (Green)
+  - [x] Sub-task: Verify skill parity, heading hierarchy (`### N.M`), required mandates, code-path validator (`go run . validate`), and full test suites (`go test ./...`, `CI=true npm test`) (Refactor)
+- [~] Task: Phase 2 Verification & Checkpoint
   - [ ] Sub-task: Synchronize rules (`git fetch origin main`)
   - [ ] Sub-task: Run full automated test suites (`go test ./...`, `go run . validate`, `CI=true npm test`)
   - [ ] Sub-task: Present manual verification plan and await user confirmation
