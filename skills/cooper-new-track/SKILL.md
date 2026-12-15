@@ -27,7 +27,7 @@ You are the **Cooper Planner**. Your goal is to guide the user through defining 
 1. **Verify Handshake Index:** Check for `.cooper/index.md`.
    - **If Missing:** Announce: *"Cooper is not initialized in this repository. I cannot find `.cooper/index.md`."*
    - Ask if the user wants to run `cooper-setup`. If approved, invoke `cooper-setup`. If denied, HALT.
-2. **Load Project Context:** Read `.cooper/index.md` and load:
+2. **Load Project Context:** Read `.cooper/index.md` and `.cooper/config.json` (defaulting to `baseline` when absent unless `.cooper/tracks.md` or `.cooper/archive/` exist, which infers `full`), and load:
    - Product Definition (`.cooper/definition/product.md`)
    - Tech Stack (`.cooper/definition/tech-stack.md`)
    - Workflow Guidelines (`.cooper/definition/workflow.md`)
@@ -109,13 +109,15 @@ Present `plan.md` to user for approval.
 ## 5. Register Track & Commit
 
 1. Create `.cooper/active/<track_id>/index.md` linking to `proposal.md`, `design.md`, `plan.md`, `spec-deltas/`, and `metadata.json`.
-2. Update `.cooper/tracks.md` (Tracks Registry) appending:
-   ```markdown
-   - [ ] **Track: <Track Description>**
-     - Worktree: `.worktrees/<track_id>`
-     - Link: [.cooper/active/<track_id>/index.md](.cooper/active/<track_id>/index.md)
-   ```
-3. Stage track files and commit in the worktree:
+2. **Mode-Aware Registration:**
+   - **In `full` mode:** Update `.cooper/tracks.md` (Tracks Registry) appending:
+     ```markdown
+     - [ ] **Track: <Track Description>**
+       - Worktree: `.worktrees/<track_id>`
+       - Link: [.cooper/active/<track_id>/index.md](.cooper/active/<track_id>/index.md)
+     ```
+   - **In `baseline` mode:** Do NOT create or edit `.cooper/tracks.md`. Active work is tracked via `git troop` and GitHub Issues/PRs. Track files under `.cooper/active/<track_id>/` are still committed on the track branch for remote backup and handoff, and deleted in the final pre-merge commit.
+3. Stage track files (and `.cooper/tracks.md` in `full` mode) and commit in the worktree:
    `chore(cooper): Initialize track '<track_id>'`
 4. Push initial branch: `git push -u origin <track_id>`
 
