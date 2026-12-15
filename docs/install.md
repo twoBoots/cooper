@@ -86,18 +86,19 @@ If an existing `openspec/` directory is present in the target repository:
 #### Scenario C: Greenfield Project (Neither Exists)
 If neither `conductor/` nor `openspec/` is found:
 * **Scaffolds Baseline Templates**: Installs project definitions (`product.md`, `tech-stack.md`, `product-guidelines.md`) and code styleguides (`typescript.md`, `python.md`, `go.md`, `rust.md`) from Cooper's native templates.
-* **Scaffolds `.cooper/` Directory**: Initializes the baseline directory structure:
+* **Scaffolds `.cooper/` Directory**: Initializes the `.cooper/` directory structure (omitting `tracks.md` and `archive/` in default `baseline` mode):
   ```
   .cooper/
+  ├── config.json
   ├── index.md
   ├── COOPER.md
   ├── TROOP.md
-  ├── tracks.md
+  ├── tracks.md          # full mode only
   ├── definition/
   ├── code_styleguides/
   ├── specs/
   ├── active/
-  └── archive/
+  └── archive/           # full mode only
   ```
 
 ### 3. Native Agent Skills Installation (`.agents/skills/`)

@@ -38,11 +38,12 @@ cooper validate
 ```
 
 When Cooper is initialized, a `.cooper/` directory is created with:
+- **`config.json`**: Repository mode configuration (`baseline` default, or `full` audit opt-in).
 - **`definition/`**: Product definition, tech stack, and workflow guidelines.
 - **`specs/`**: Living capability specifications grounding all future work.
-- **`active/`**: Active tracks currently in development.
-- **`archive/`**: Historical record of completed tracks.
-- **`tracks.md`**: Master registry of all tracks.
+- **`active/`**: Active tracks currently in development (on track branches).
+- **`archive/`** (`full` mode only): Historical record of completed tracks.
+- **`tracks.md`** (`full` mode only): Master registry of all tracks.
 
 ## Core Concepts
 

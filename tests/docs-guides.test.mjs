@@ -101,4 +101,16 @@ test('Workflow docs and templates document baseline and full repository modes', 
   }
 });
 
+test('Principle 9 in workflow.md files qualifies .cooper/tracks.md as full mode only', () => {
+  for (const rel of ['.cooper/definition/workflow.md', 'templates/workflow.md']) {
+    const content = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+    const principle9 = content.split('\n').find((line) => line.startsWith('9. '));
+    assert.ok(principle9, `${rel} must contain Principle 9`);
+    assert.ok(
+      principle9.includes('(registered in `.cooper/tracks.md` in `full` mode)'),
+      `${rel} Principle 9 must qualify .cooper/tracks.md as full mode only`
+    );
+  }
+});
+
 
