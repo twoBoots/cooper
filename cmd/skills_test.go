@@ -176,6 +176,102 @@ func TestSkills_NoDuplicateTree(t *testing.T) {
 	}
 }
 
+// rationaleLinkSkills are the skills that restate the Living Files Stand Alone
+// rationale-link exception. Each must say how to form the link in a baseline
+// repository, where .cooper/archive/ does not exist and track files are deleted
+// from main in the final pre-merge commit.
+var rationaleLinkSkills = []string{
+	"cooper-setup",
+	"cooper-rfc",
+	"cooper-new-track",
+	"cooper-implement",
+	"cooper-review",
+}
+
+// baselineRationaleClause is the shared wording every rationale-link skill
+// carries, so the skills stay in parity with each other and with workflow.md.
+const baselineRationaleClause = "in `baseline` mode, a commit permalink to the file + exact heading name, never a `.cooper/archive/` path"
+
+func TestSkills_RationaleLinksAreModeAware(t *testing.T) {
+	for _, skill := range rationaleLinkSkills {
+		content := readSkill(t, skill)
+		if !strings.Contains(content, baselineRationaleClause) {
+			t.Errorf("skills/%s/SKILL.md restates the rationale-link exception without the baseline clause %q",
+				skill, baselineRationaleClause)
+		}
+	}
+
+	extras := map[string][]string{
+		// The review check must actively reject archive links in baseline repos.
+		"cooper-review": {"In `baseline` mode, confirm each rationale link is a commit permalink"},
+		// Setup audits baseline repos and migrates archive links on a mode switch.
+		"cooper-setup": {
+			"In `baseline` mode, also flag any rationale link into `.cooper/archive/`",
+			"rewrite rationale links in `.cooper/definition/` and `.cooper/specs/` that point into `.cooper/archive/`",
+		},
+		// Implement writes the link at finalisation, so it must pin the commit.
+		"cooper-implement": {"before the final pre-merge commit deletes `.cooper/active/<track_id>/`"},
+	}
+	for skill, needles := range extras {
+		content := readSkill(t, skill)
+		for _, needle := range needles {
+			if !strings.Contains(content, needle) {
+				t.Errorf("skills/%s/SKILL.md missing baseline rationale-link instruction %q", skill, needle)
+			}
+		}
+	}
+}
+
+// rationaleLinksBlock returns the Rationale Links exception from a workflow
+// file: the "Rationale Links" item and its nested lines, up to the next
+// exception.
+func rationaleLinksBlock(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("failed reading %s: %v", path, err)
+	}
+
+	var block []string
+	inBlock := false
+	for _, line := range strings.Split(string(data), "\n") {
+		if strings.Contains(line, "**Rationale Links:**") {
+			inBlock = true
+		} else if inBlock && strings.Contains(line, "**Open Known Gaps:**") {
+			break
+		}
+		if inBlock {
+			block = append(block, line)
+		}
+	}
+	if len(block) == 0 {
+		t.Fatalf("%s has no Rationale Links exception", path)
+	}
+	return strings.Join(block, "\n")
+}
+
+func TestWorkflow_RationaleLinksAreModeAwareAndInParity(t *testing.T) {
+	living := rationaleLinksBlock(t, filepath.Join("..", ".cooper", "definition", "workflow.md"))
+	template := rationaleLinksBlock(t, filepath.Join("..", "templates", "workflow.md"))
+
+	if living != template {
+		t.Errorf("Rationale Links wording has drifted between .cooper/definition/workflow.md and templates/workflow.md\nliving:\n%s\ntemplate:\n%s",
+			living, template)
+	}
+
+	for _, needle := range []string{
+		"**`full` mode:**",
+		"`.cooper/archive/<track_id>/design.md#<Heading Name>`",
+		"**`baseline` mode:**",
+		"commit permalink",
+		"never a `.cooper/archive/` path",
+	} {
+		if !strings.Contains(template, needle) {
+			t.Errorf("templates/workflow.md Rationale Links exception missing %q", needle)
+		}
+	}
+}
+
 func TestSkills_DocumentBaselineAndFullModes(t *testing.T) {
 	expectations := map[string][]string{
 		"cooper-setup": {
