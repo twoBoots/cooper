@@ -174,3 +174,17 @@ func TestAuditMarkdownLinks_CodePathScopedToOperativeDocuments(t *testing.T) {
 		}
 	}
 }
+
+// A skill may show a baseline-mode rationale link as a backticked commit
+// permalink. The path inside it lives on a track branch, not in the working
+// tree, so it must not be reported as a dangling repository path.
+func TestAuditMarkdownLinks_BacktickedCommitPermalinkInSkillNotFlagged(t *testing.T) {
+	root := t.TempDir()
+	docPath := filepath.Join(root, "skills", "cooper-review", "SKILL.md")
+	content := "Cite rationale as `" + commitPermalink + "` in baseline mode."
+
+	errs := AuditMarkdownLinks(docPath, content, root)
+	if hasRule(errs, "link/code-path-exists") {
+		t.Fatalf("a backticked commit permalink must not be audited as a repository path; got: %+v", errs)
+	}
+}

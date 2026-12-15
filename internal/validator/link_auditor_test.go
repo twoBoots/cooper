@@ -129,3 +129,67 @@ The system SHALL authenticate users.
 		t.Fatalf("expected 0 errors, got: %+v", errs)
 	}
 }
+
+// commitPermalink is a baseline-mode rationale link: track files never reach
+// main there, so rationale is cited at a pushed commit that still carries it.
+const commitPermalink = "https://github.com/example-org/example-repo/blob/0123456789abcdef0123456789abcdef01234567/.cooper/active/some-track/design.md#Choosing the Commit"
+
+func TestAuditMarkdownLinks_CommitPermalinkRationaleLinkAccepted(t *testing.T) {
+	tmpDir := t.TempDir()
+	content := "# Document\n\nRationale: [Choosing the Commit](" + commitPermalink + ")\n"
+	docPath := filepath.Join(tmpDir, ".cooper", "specs", "cli", "spec.md")
+
+	errs := AuditMarkdownLinks(docPath, content, tmpDir)
+	if len(errs) != 0 {
+		t.Fatalf("expected a commit permalink rationale link to pass, got: %+v", errs)
+	}
+}
+
+func TestAuditMarkdownLinks_ArchiveRationaleLinkWithoutArchiveReported(t *testing.T) {
+	tmpDir := t.TempDir()
+	content := "# Document\n\nRationale: [Design](.cooper/archive/some-track/design.md#Choosing the Commit)\n"
+	docPath := filepath.Join(tmpDir, ".cooper", "specs", "cli", "spec.md")
+
+	errs := AuditMarkdownLinks(docPath, content, tmpDir)
+	if len(errs) != 1 || errs[0].Rule != "link/target-exists" {
+		t.Fatalf("expected one link/target-exists error for an archive link with no archive, got: %+v", errs)
+	}
+}
+
+func TestValidateRepository_BaselineModeAcceptsCommitPermalinkRationaleLink(t *testing.T) {
+	tmpDir := t.TempDir()
+	cooperDir := filepath.Join(tmpDir, ".cooper")
+	specsDir := filepath.Join(cooperDir, "specs", "auth")
+	if err := os.MkdirAll(specsDir, 0755); err != nil {
+		t.Fatalf("failed to create specs dir: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(cooperDir, "config.json"), []byte(`{"mode": "baseline"}`), 0644); err != nil {
+		t.Fatalf("failed to write config.json: %v", err)
+	}
+
+	specContent := `# Capability Specification: Auth
+
+## Requirements
+
+### Requirement: Login
+The system SHALL authenticate users.
+
+#### Scenario: Login Success
+- GIVEN credentials
+- WHEN login
+- THEN succeed
+
+Rationale: [Choosing the Commit](` + commitPermalink + `)
+`
+	if err := os.WriteFile(filepath.Join(specsDir, "spec.md"), []byte(specContent), 0644); err != nil {
+		t.Fatalf("failed to write spec: %v", err)
+	}
+
+	errs, err := ValidateRepository(tmpDir)
+	if err != nil {
+		t.Fatalf("unexpected validation error: %v", err)
+	}
+	if len(errs) != 0 {
+		t.Fatalf("expected a baseline repository citing a commit permalink to validate cleanly, got: %+v", errs)
+	}
+}
