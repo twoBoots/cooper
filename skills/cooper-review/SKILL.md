@@ -113,21 +113,23 @@ Present findings in the following format:
   - **Manual Edit:** Allow user to make edits manually.
   - **Accept as Is:** Proceed to PR creation.
 
-### 4.2 Pull Request Preparation & Pre-Merge Finalisation (`gh pr create`)
+### 4.2 Pre-PR Finalisation & Pull Request Preparation (`gh pr create`)
 When the review passes:
-1. Generate `prbody.md`:
-   - **Required in `baseline` mode:** Distil `proposal.md` and `design.md` (business intent, architectural decisions, and trade-offs) into the PR description, because the PR body is the durable copy of the rationale after teardown. Record any durable architectural constraints directly in `.cooper/specs/` or `.cooper/definition/`.
+1. Generate `prbody.md` (outside the repository, or remove before committing):
+   - **Required in `baseline` mode:** Distil `proposal.md` and `design.md` (business intent, architectural decisions, and trade-offs) into the PR description before deleting them, because the PR body is the durable copy of the rationale after teardown. Record any durable architectural constraints directly in `.cooper/specs/` or `.cooper/definition/`.
    - Include Track ID, summary of Spec Deltas (+ Added / - Removed requirements), completed phases/checkpoints, and verification test results.
-2. Prompt user to open PR:
+2. **Pre-PR Finalisation Commit (Mode-Aware):**
+   - Create the finalisation commit on the track branch **before** opening the PR:
+     1. Sync with `origin/main`.
+     2. Apply `.cooper/active/<track_id>/spec-deltas/` directly into `.cooper/specs/` (enforcing Living Files Stand Alone).
+     3. **In `baseline` mode:** Delete `.cooper/active/<track_id>/` in the same commit so track files never appear in the PR diff or enter `main`'s tree. Prefer squash-merge or merge-commit (merge-commit preserves Git Notes if pushed); avoid rebase-merge.
+     4. **In `full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` (and update `.cooper/tracks.md` links to `.cooper/archive/<track_id>/`) in the same commit so `main` stays atomic under branch protection.
+   - Push the finalised branch: `git push -u origin <track_id>`.
+3. Prompt user to open PR:
    ```bash
    gh pr create --title "feat: <track_description>" --body-file prbody.md
    ```
-3. **Final Pre-Merge Commit (Mode-Aware):**
-   - Keep `.cooper/active/<track_id>/` on the branch while addressing any PR review fixes.
-   - Once review is approved, create the **final pre-merge commit** on the track branch:
-     1. Sync with `origin/main`.
-     2. Apply `.cooper/active/<track_id>/spec-deltas/` directly into `.cooper/specs/` (enforcing Living Files Stand Alone).
-     3. **In `baseline` mode:** Delete `.cooper/active/<track_id>/` in the same final pre-merge commit so track files never enter `main`'s tree. Prefer squash-merge or merge-commit (merge-commit preserves Git Notes if pushed); avoid rebase-merge.
-     4. **In `full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` in the same final pre-merge commit so `main` stays atomic under branch protection.
+   - Remove `prbody.md`.
+   - Any PR review fixes are committed directly to the branch (and `.cooper/specs/` if requirements change) without recreating `.cooper/active/<track_id>/`.
 4. **Teardown:**
    - After PR merge, run `git agent-stop <track_id>` to teardown the worktree.

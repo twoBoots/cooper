@@ -23,7 +23,7 @@ Cooper is an agent-agnostic Spec-Driven Development (SDD) framework and CLI. It 
 | Operational Area | Without Cooper | With Cooper |
 | :--- | :--- | :--- |
 | **Architecture** | Code starts before consensus; architectural debate happens in PR code diffs. | Upstream Draft RFC PRs isolate design and spec deltas until team sign-off. |
-| **Specifications** | Prompt drift across chat sessions; stale documentation. | Living specs (`.cooper/specs/`) updated automatically via Spec Deltas on PR merge. |
+| **Specifications** | Prompt drift across chat sessions; stale documentation. | Living specs (`.cooper/specs/`) updated from Spec Deltas before opening the PR so spec diffs are reviewed alongside code. |
 | **Workspaces** | Stash conflicts and branch collisions across concurrent agent runs. | Isolated Git worktrees per track via Troop (`.worktrees/<track_id>`). |
 | **Quality** | Bypassed test suites or unverified generation. | Strict TDD (Red -> Green -> Refactor), >80% coverage check, and Git Notes audit trails. |
 
@@ -157,5 +157,5 @@ These are handled by `install.sh` and the agent skills respectively, not by the 
    - Generate Spec Deltas (`.cooper/active/<track_id>/spec-deltas/`) and TDD plan (`plan.md`).
    - Follow TDD (Red -> Green -> Refactor), attach Git Notes commit summaries, execute phase synchronization (`git fetch origin main`), and create phase checkpoints following `.cooper/definition/workflow.md`.
 3. **List Active Worktrees**: `git troop` (or invoke `cooper-status`).
-4. **Review & PR**: Run `cooper-review`, push `<track_id>`, and submit PR (`gh pr create --body-file prbody.md`).
-5. **Merge & Teardown**: Upon PR merge, Spec Deltas merge into `.cooper/specs/`, and teardown worktree via `git agent-stop <track_id>`.
+4. **Review, Finalise & Open PR**: Run `cooper-review`, apply Spec Deltas into `.cooper/specs/` and clean up `.cooper/active/<track_id>/` (deleted in `baseline` mode; moved to `.cooper/archive/<track_id>/` in `full` mode), push `<track_id>`, and submit PR (`gh pr create --body-file prbody.md`).
+5. **Merge & Teardown**: After PR approval and merge, teardown worktree via `git agent-stop <track_id>`.

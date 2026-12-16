@@ -36,7 +36,7 @@ The Cooper framework establishes a repeatable lifecycle for engineering changes,
 
 ## Repository Modes (`.cooper/config.json`)
 Cooper supports two repository modes configured in `.cooper/config.json`:
-- **`baseline` (default):** Only baseline definitions and living specs live on `main` (no `.cooper/archive/` or `.cooper/tracks.md`). Track files remain committed on the track branch through review fixes and are deleted in the final pre-merge commit alongside applying `spec-deltas/` to `.cooper/specs/`. Rationale from `proposal.md` and `design.md` is distilled into the PR description.
+- **`baseline` (default):** Only baseline definitions and living specs live on `main` (no `.cooper/archive/` or `.cooper/tracks.md`). Track files are committed on the track branch during implementation and are deleted before opening the pull request alongside applying `spec-deltas/` to `.cooper/specs/` so track files never appear in PR diffs or `main`'s tree. Rationale from `proposal.md` and `design.md` is distilled into the PR description.
 - **`full` (audit opt-in):** Retains `.cooper/archive/` and `.cooper/tracks.md` on `main` for regulated or no-PR workflows requiring a permanent in-repo track trail.
 
 ## 1. Architectural Initiative - `/cooper-rfc`
@@ -68,11 +68,12 @@ Work strictly inside the dedicated [Troop](https://twoboots.github.io/troop) wor
   - Create a checkpoint commit and push (`git push origin <track_id>`).
 
 ## 4. Quality Review - `/cooper-review`
-Before opening or merging a PR, act as a principal engineer to:
+Before opening a PR, act as a principal engineer to:
 - Audit all changed files against the track's Spec Deltas.
 - Confirm 100% adherence to project code styleguides and test coverage criteria.
-- Distil `proposal.md` and `design.md` into the PR description (required in `baseline` mode).
-- In the final pre-merge commit, sync `origin/main`, apply `spec-deltas/` to `.cooper/specs/`, and either delete `.cooper/active/<track_id>/` (`baseline` mode) or move it to `.cooper/archive/<track_id>/` (`full` mode).
+- Draft the PR description (distilling `proposal.md` and `design.md` before deleting them in `baseline` mode).
+- Make the pre-PR finalisation commit: sync `origin/main`, apply `spec-deltas/` to `.cooper/specs/`, and either delete `.cooper/active/<track_id>/` (`baseline` mode) or move it to `.cooper/archive/<track_id>/` (`full` mode).
+- Push the finalised branch and open the PR (`gh pr create`). Commit any PR review fixes directly to the branch (and `.cooper/specs/` if requirements change) without recreating `.cooper/active/<track_id>/`.
 - Tear down the worktree cleanly using `git agent-stop <track_id>` after human approval and pull request merge.
 
 <style>
