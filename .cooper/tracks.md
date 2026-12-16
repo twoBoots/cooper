@@ -74,6 +74,10 @@ All active and completed Cooper tracks are registered below.
   - Worktree: `.worktrees/reuse-before-building`
   - Link: [.cooper/active/reuse-before-building/index.md](.cooper/active/reuse-before-building/index.md)
 
+- [ ] **Track: Pre-PR Track Finalisation** (`pre-pr-track-finalisation`)
+  - Worktree: `.worktrees/pre-pr-track-finalisation`
+  - Link: [.cooper/active/pre-pr-track-finalisation/index.md](.cooper/active/pre-pr-track-finalisation/index.md)
+
 
 
 

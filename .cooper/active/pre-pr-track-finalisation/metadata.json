@@ -1,0 +1,10 @@
+{
+  "track_id": "pre-pr-track-finalisation",
+  "title": "Move Cooper track finalisation before opening pull requests",
+  "type": "chore",
+  "status": "in_progress",
+  "created_at": "2026-12-16T13:40:00+11:00",
+  "capabilities": [
+    "documentation"
+  ]
+}
