@@ -196,7 +196,7 @@ func TestSkills_DocumentBaselineAndFullModes(t *testing.T) {
 			"baseline",
 			"proposal.md",
 			"design.md",
-			"final pre-merge commit",
+			"Pre-PR Finalisation Commit",
 		},
 		"cooper-rfc": {
 			".cooper/config.json",
@@ -315,5 +315,109 @@ func TestSkills_DocumentReuseBeforeBuilding(t *testing.T) {
 				t.Errorf("skills/%s/SKILL.md missing Reuse Before Building requirement %q", skill, needle)
 			}
 		}
+	}
+}
+
+func TestPrePRTrackFinalisation(t *testing.T) {
+	forbidden := []string{
+		"pre-merge",
+		"through review fixes",
+		"through pr review fixes",
+	}
+
+	skillExpectations := map[string][]string{
+		"cooper-review": {
+			"Pre-PR Finalisation",
+			"outside the repository",
+			"Pre-PR Finalisation Commit",
+			"without recreating `.cooper/active/<track_id>/`",
+			"gh pr create",
+		},
+		"cooper-implement": {
+			"pre-PR finalisation",
+			"Do not open the PR before applying",
+		},
+		"cooper-new-track": {
+			"deleted before opening the pull request",
+		},
+		"cooper-setup": {
+			"deleted before opening the pull request",
+			"pre-PR spec-delta application",
+		},
+	}
+
+	for skill, required := range skillExpectations {
+		content := readSkill(t, skill)
+		lower := strings.ToLower(content)
+		for _, needle := range required {
+			if !strings.Contains(content, needle) {
+				t.Errorf("skills/%s/SKILL.md missing pre-PR finalisation phrase %q", skill, needle)
+			}
+		}
+		for _, bad := range forbidden {
+			if strings.Contains(lower, bad) {
+				t.Errorf("skills/%s/SKILL.md still contains obsolete phrase %q", skill, bad)
+			}
+		}
+	}
+
+	reviewContent := readSkill(t, "cooper-review")
+	commitIdx := strings.Index(reviewContent, "Pre-PR Finalisation Commit")
+	prIdx := strings.Index(reviewContent, "gh pr create --title")
+	if commitIdx == -1 || prIdx == -1 || commitIdx >= prIdx {
+		t.Errorf("skills/cooper-review/SKILL.md must place Pre-PR Finalisation Commit before gh pr create")
+	}
+
+	workflowFiles := []string{
+		"../templates/workflow.md",
+		"../.cooper/definition/workflow.md",
+	}
+	workflowRequired := []string{
+		"deleted before opening the pull request",
+		"Pre-PR Finalization Commit",
+		"outside the repository",
+		"without recreating `.cooper/active/<track_id>/`",
+		"gh pr create",
+	}
+	for _, path := range workflowFiles {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed reading %s: %v", path, err)
+		}
+		content := string(data)
+		lower := strings.ToLower(content)
+		for _, needle := range workflowRequired {
+			if !strings.Contains(content, needle) {
+				t.Errorf("%s missing pre-PR finalisation phrase %q", path, needle)
+			}
+		}
+		for _, bad := range forbidden {
+			if strings.Contains(lower, bad) {
+				t.Errorf("%s still contains obsolete phrase %q", path, bad)
+			}
+		}
+		finalIdx := strings.Index(content, "Pre-PR Finalization Commit")
+		ghIdx := strings.Index(content, "gh pr create --title")
+		if finalIdx == -1 || ghIdx == -1 || finalIdx >= ghIdx {
+			t.Errorf("%s must place Pre-PR Finalization Commit before gh pr create", path)
+		}
+	}
+
+	cooperDocPath := "../.cooper/COOPER.md"
+	cooperDocBytes, err := os.ReadFile(cooperDocPath)
+	if err != nil {
+		t.Fatalf("failed reading %s: %v", cooperDocPath, err)
+	}
+	cooperDoc := string(cooperDocBytes)
+	cooperDocLower := strings.ToLower(cooperDoc)
+	for _, bad := range forbidden {
+		if strings.Contains(cooperDocLower, bad) {
+			t.Errorf("%s still contains obsolete phrase %q", cooperDocPath, bad)
+		}
+	}
+	cooperFinalIdx := strings.Index(cooperDoc, "pre-PR finalisation commit")
+	cooperPRIdx := strings.Index(cooperDoc, "gh pr create")
+	if cooperFinalIdx == -1 || cooperPRIdx == -1 || cooperFinalIdx >= cooperPRIdx {
+		t.Errorf("%s must document pre-PR finalisation commit before gh pr create", cooperDocPath)
 	}
 }

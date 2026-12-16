@@ -137,10 +137,10 @@ sequenceDiagram
         Agent->>Worktree: Remote Sync: git push origin <track_id>
     end
 
-    Note over Dev, Troop: Step 3: PR & Teardown
-    Agent->>Dev: Push branch & create PR with Spec Delta summary (gh pr create)
+    Note over Dev, Troop: Step 3: Review, Pre-PR Finalisation & Teardown
+    Agent->>LivingSpecs: Apply Spec Deltas to .cooper/specs/ & clean up .cooper/active/<track_id>/
+    Agent->>Dev: Push finalised branch & create PR (gh pr create)
     Dev->>Dev: Review PR & Merge to main
-    Agent->>LivingSpecs: Merge Spec Deltas into main .cooper/specs/
     Dev->>Troop: git agent-stop <track_id>
 ```
 

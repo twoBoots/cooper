@@ -113,4 +113,32 @@ test('Principle 9 in workflow.md files qualifies .cooper/tracks.md as full mode 
   }
 });
 
+test('Workflow docs, templates, and README document pre-PR finalisation without stale pre-merge text', () => {
+  const files = [
+    'docs/guide/workflow.md',
+    'templates/workflow.md',
+    '.cooper/definition/workflow.md',
+    '.cooper/COOPER.md',
+    'README.md',
+  ];
+
+  for (const rel of files) {
+    const content = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+    const lower = content.toLowerCase();
+    assert.ok(!lower.includes('pre-merge'), `${rel} must not reference post-approval pre-merge finalisation`);
+    assert.ok(!lower.includes('through review fixes'), `${rel} must not keep .cooper/active/ through review fixes`);
+    assert.ok(!lower.includes('through pr review fixes'), `${rel} must not keep .cooper/active/ through PR review fixes`);
+  }
+
+  const guideWorkflow = fs.readFileSync(path.join(repoRoot, 'docs/guide/workflow.md'), 'utf8');
+  assert.ok(
+    guideWorkflow.includes('pre-PR finalisation'),
+    'docs/guide/workflow.md must document pre-PR finalisation'
+  );
+  assert.ok(
+    guideWorkflow.includes('without recreating `.cooper/active/<track_id>/`'),
+    'docs/guide/workflow.md must note that PR review fixes do not recreate .cooper/active/<track_id>/'
+  );
+});
+
 
