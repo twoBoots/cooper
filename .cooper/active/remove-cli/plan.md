@@ -2,13 +2,13 @@
 
 ## Phase 1: Remove Go CLI Codebase & Update CI/Release Workflows
 
-- [~] Task: Remove Go CLI Source, Tests, and Module Manifests
-  - [~] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` are absent (Red)
-  - [ ] Sub-task: Delete `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` (Green)
-  - [ ] Sub-task: Refactor & verify `npm test` passes (Refactor)
+- [x] Task: Remove Go CLI Source, Tests, and Module Manifests (63121d3)
+  - [x] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` are absent (Red)
+  - [x] Sub-task: Delete `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` (Green)
+  - [x] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
-- [ ] Task: Remove Release Workflow & Migrate CI to Node.js
-  - [ ] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `.github/workflows/release.yml` is absent and `.github/workflows/ci.yml` runs `npm test` and `npm run docs:build` without Go or `cooper validate` steps (Red)
+- [~] Task: Remove Release Workflow & Migrate CI to Node.js
+  - [~] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `.github/workflows/release.yml` is absent and `.github/workflows/ci.yml` runs `npm test` and `npm run docs:build` without Go or `cooper validate` steps (Red)
   - [ ] Sub-task: Delete `.github/workflows/release.yml` and update `.github/workflows/ci.yml` to run `npm ci`, `npm test`, and `npm run docs:build` (Green)
   - [ ] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
