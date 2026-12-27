@@ -2,8 +2,8 @@
 
 ## Phase 1: Remove Go CLI Codebase & Update CI/Release Workflows
 
-- [ ] Task: Remove Go CLI Source, Tests, and Module Manifests
-  - [ ] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` are absent (Red)
+- [~] Task: Remove Go CLI Source, Tests, and Module Manifests
+  - [~] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` are absent (Red)
   - [ ] Sub-task: Delete `main.go`, `go.mod`, `go.sum`, `cmd/`, and `internal/` (Green)
   - [ ] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
