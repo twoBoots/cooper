@@ -28,4 +28,4 @@
   - [x] Sub-task: Update `README.md`, `docs/index.md`, and `docs/guide/getting-started.md` to remove all CLI sections, commands, Go prerequisites, and Release badge (Green)
   - [x] Sub-task: Refactor & verify `npm test` and `npm run docs:build` pass (Refactor)
 
-- [~] Task: Phase 2 Verification & Checkpoint
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: bf8fe4c]
