@@ -78,8 +78,7 @@ All active and completed Cooper tracks are registered below.
   - Archive: [.cooper/archive/pre-pr-track-finalisation/](.cooper/archive/pre-pr-track-finalisation/)
 
 - [x] **Track: Remove the Cooper Go CLI** (`remove-cli`)
-  - Worktree: `.worktrees/remove-cli`
-  - Link: [.cooper/active/remove-cli/index.md](.cooper/active/remove-cli/index.md)
+  - Archive: [.cooper/archive/remove-cli/](.cooper/archive/remove-cli/)
 
 
 
