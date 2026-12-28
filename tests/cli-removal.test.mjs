@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,5 +34,34 @@ test('Release workflow is removed and CI runs Node.js tests and docs build witho
       false,
       `ci.yml must not contain Go/CLI step ${JSON.stringify(forbidden)}`
     );
+  }
+});
+
+test('install.sh passes bash syntax check and contains no CLI binary installation logic', () => {
+  const installScript = path.join(repoRoot, 'install.sh');
+  assert.ok(fs.existsSync(installScript), 'install.sh must exist');
+
+  execFileSync('bash', ['-n', installScript], { stdio: 'pipe' });
+
+  const content = fs.readFileSync(installScript, 'utf8');
+  for (const forbidden of [
+    'COOPER_RELEASE_BASE_URL',
+    'resolve_bin_dir',
+    'install_cooper_binary',
+    '_cooper_mktemp',
+    '_cooper_install_staged',
+    '_cooper_post_process_binary',
+    'cooper validate',
+    '[7/7]',
+  ]) {
+    assert.equal(
+      content.includes(forbidden),
+      false,
+      `install.sh must not contain CLI binary reference ${JSON.stringify(forbidden)}`
+    );
+  }
+
+  for (const step of ['[1/6]', '[2/6]', '[3/6]', '[4/6]', '[5/6]', '[6/6]']) {
+    assert.ok(content.includes(step), `install.sh must include step ${step}`);
   }
 });
