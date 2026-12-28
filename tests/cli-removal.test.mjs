@@ -65,3 +65,29 @@ test('install.sh passes bash syntax check and contains no CLI binary installatio
     assert.ok(content.includes(step), `install.sh must include step ${step}`);
   }
 });
+
+test('Public documentation omits Cooper CLI references, Go CLI prerequisites, and release badge', () => {
+  const docFiles = ['README.md', 'docs/index.md', 'docs/guide/getting-started.md'];
+  const forbidden = [
+    'cooper validate',
+    'cooper update',
+    'Cooper CLI',
+    'Go CLI',
+    'release.yml',
+    'building the CLI from source',
+    'Optional CLI Binary',
+    'The `cooper` CLI',
+  ];
+
+  for (const rel of docFiles) {
+    const full = path.join(repoRoot, rel);
+    const content = fs.readFileSync(full, 'utf8');
+    for (const needle of forbidden) {
+      assert.equal(
+        content.includes(needle),
+        false,
+        `${rel} must not contain removed CLI reference ${JSON.stringify(needle)}`
+      );
+    }
+  }
+});

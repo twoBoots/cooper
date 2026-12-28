@@ -30,7 +30,7 @@ features:
 
 ## Quickstart
 
-Install the Cooper CLI with a single command:
+Install Cooper with a single command:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/twoBoots/cooper/main/install.sh | bash
