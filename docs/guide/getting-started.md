@@ -9,11 +9,10 @@ Cooper is suggestive, not prescriptive. It provides guardrails to keep agents gr
 ## Prerequisites
 
 - **Git** 2.30+
-- **Go** 1.27+ (if building the CLI from source)
 
 ## Installation
 
-You can install the Cooper CLI using the official installer:
+You can install Cooper using the official installer:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/twoBoots/cooper/main/install.sh | bash
@@ -29,12 +28,6 @@ To adopt Cooper in an existing repository, run the initialization skill:
 
 ```text
 /cooper-setup
-```
-
-Or validate SDD syntax directly with the Cooper CLI:
-
-```bash
-cooper validate
 ```
 
 When Cooper is initialized, a `.cooper/` directory is created with:

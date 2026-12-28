@@ -77,6 +77,9 @@ All active and completed Cooper tracks are registered below.
 - [x] **Track: Pre-PR Track Finalisation** (`pre-pr-track-finalisation`)
   - Archive: [.cooper/archive/pre-pr-track-finalisation/](.cooper/archive/pre-pr-track-finalisation/)
 
+- [x] **Track: Remove the Cooper Go CLI** (`remove-cli`)
+  - Archive: [.cooper/archive/remove-cli/](.cooper/archive/remove-cli/)
+
 
 
 
