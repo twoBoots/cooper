@@ -12,14 +12,14 @@
   - [x] Sub-task: Delete `.github/workflows/release.yml` and update `.github/workflows/ci.yml` to run `npm ci`, `npm test`, and `npm run docs:build` (Green)
   - [x] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
-- [~] Task: Phase 1 Verification & Checkpoint
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: ae3c56c]
 
 ---
 
 ## Phase 2: Simplify Installer & Clean Up Documentation
 
-- [ ] Task: Remove Binary Installation from `install.sh`
-  - [ ] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` verifying `install.sh` passes `bash -n`, has no `install_cooper_binary` or `COOPER_RELEASE_BASE_URL`, and uses 6 numbered steps (Red)
+- [~] Task: Remove Binary Installation from `install.sh`
+  - [~] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` verifying `install.sh` passes `bash -n`, has no `install_cooper_binary` or `COOPER_RELEASE_BASE_URL`, and uses 6 numbered steps (Red)
   - [ ] Sub-task: Strip binary installation helpers, `COOPER_RELEASE_BASE_URL`, step 7, and stale `cooper validate` comment from `install.sh`, renumbering steps `[1/6]` through `[6/6]` (Green)
   - [ ] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
