@@ -23,9 +23,9 @@
   - [x] Sub-task: Strip binary installation helpers, `COOPER_RELEASE_BASE_URL`, step 7, and stale `cooper validate` comment from `install.sh`, renumbering steps `[1/6]` through `[6/6]` (Green)
   - [x] Sub-task: Refactor & verify `npm test` passes (Refactor)
 
-- [~] Task: Remove CLI References from Public Documentation
-  - [~] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `README.md`, `docs/index.md`, and `docs/guide/getting-started.md` contain no `cooper validate`, `cooper update`, `Cooper CLI`, Go CLI build prerequisites, or `release.yml` badge (Red)
-  - [ ] Sub-task: Update `README.md`, `docs/index.md`, and `docs/guide/getting-started.md` to remove all CLI sections, commands, Go prerequisites, and Release badge (Green)
-  - [ ] Sub-task: Refactor & verify `npm test` and `npm run docs:build` pass (Refactor)
+- [x] Task: Remove CLI References from Public Documentation (5471434)
+  - [x] Sub-task: Write failing Node.js test in `tests/cli-removal.test.mjs` asserting `README.md`, `docs/index.md`, and `docs/guide/getting-started.md` contain no `cooper validate`, `cooper update`, `Cooper CLI`, Go CLI build prerequisites, or `release.yml` badge (Red)
+  - [x] Sub-task: Update `README.md`, `docs/index.md`, and `docs/guide/getting-started.md` to remove all CLI sections, commands, Go prerequisites, and Release badge (Green)
+  - [x] Sub-task: Refactor & verify `npm test` and `npm run docs:build` pass (Refactor)
 
-- [ ] Task: Phase 2 Verification & Checkpoint
+- [~] Task: Phase 2 Verification & Checkpoint
