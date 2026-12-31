@@ -1,11 +1,11 @@
 # Implementation Plan: Fresh-Context Subagent Execution for `cooper-review`
 
 ## Phase 1: Skill & Workflow Specification Updates
-- [~] Task: Update `cooper-review` skill and local mirror (`skills/cooper-review/SKILL.md`, `.agents/skills/cooper-review/SKILL.md`)
-  - [ ] Sub-task: Write failing unit tests in `tests/fresh-context-review.test.mjs` validating fresh-context subagent delegation, read-only ownership split, shell-access fallback, in-session fallback disclosure, optional Critical/High re-review recommendation, and mirror parity (Red)
-  - [ ] Sub-task: Update `skills/cooper-review/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` to satisfy all test assertions (Green)
-  - [ ] Sub-task: Refine wording for clarity and verify tests pass (Refactor)
-- [ ] Task: Update workflow definitions and documentation (`workflow.md`, `templates/workflow.md`, `docs/guide/workflow.md`)
+- [x] Task: Update `cooper-review` skill and local mirror (`skills/cooper-review/SKILL.md`, `.agents/skills/cooper-review/SKILL.md`) (821ab65)
+  - [x] Sub-task: Write failing unit tests in `tests/fresh-context-review.test.mjs` validating fresh-context subagent delegation, read-only ownership split, shell-access fallback, in-session fallback disclosure, optional Critical/High re-review recommendation, and mirror parity (Red)
+  - [x] Sub-task: Update `skills/cooper-review/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` to satisfy all test assertions (Green)
+  - [x] Sub-task: Refine wording for clarity and verify tests pass (Refactor)
+- [~] Task: Update workflow definitions and documentation (`workflow.md`, `templates/workflow.md`, `docs/guide/workflow.md`)
   - [ ] Sub-task: Write failing unit tests in `tests/fresh-context-review.test.mjs` validating Fresh-Context Code Review rules in `.cooper/definition/workflow.md`, `templates/workflow.md`, Living Files Stand Alone compliance, and `docs/guide/workflow.md` (Red)
   - [ ] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, and `docs/guide/workflow.md` (Green)
   - [ ] Sub-task: Verify full test suite (`npm test`) and VitePress docs build (`npm run docs:build`) pass cleanly (Refactor)
