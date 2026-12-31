@@ -81,8 +81,7 @@ All active and completed Cooper tracks are registered below.
   - Archive: [.cooper/archive/remove-cli/](.cooper/archive/remove-cli/)
 
 - [x] **Track: Mandate Fresh-Context Subagent Execution for `cooper-review`** (`fresh-context-review`)
-  - Worktree: `.worktrees/fresh-context-review`
-  - Link: [.cooper/active/fresh-context-review/index.md](.cooper/active/fresh-context-review/index.md)
+  - Archive: [.cooper/archive/fresh-context-review/](.cooper/archive/fresh-context-review/)
 
 
 
