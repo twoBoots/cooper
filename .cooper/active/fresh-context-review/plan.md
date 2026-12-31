@@ -9,8 +9,8 @@
   - [x] Sub-task: Write failing unit tests in `tests/fresh-context-review.test.mjs` validating Fresh-Context Code Review rules in `.cooper/definition/workflow.md`, `templates/workflow.md`, Living Files Stand Alone compliance, and `docs/guide/workflow.md` (Red)
   - [x] Sub-task: Update `.cooper/definition/workflow.md`, `templates/workflow.md`, and `docs/guide/workflow.md` (Green)
   - [x] Sub-task: Verify full test suite (`npm test`) and VitePress docs build (`npm run docs:build`) pass cleanly (Refactor)
-- [~] Task: Phase 1 Verification & Checkpoint
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 8e10748]
   - [x] Sub-task: Run `git fetch origin main` to sync workflow rules and living specs
   - [x] Sub-task: Run `CI=true npm test` and `npm run docs:build`
-  - [~] Sub-task: Present manual verification plan and await user confirmation
-  - [ ] Sub-task: Create checkpoint commit with Git Note and push `origin fresh-context-review`
+  - [x] Sub-task: Present manual verification plan and await user confirmation
+  - [x] Sub-task: Create checkpoint commit with Git Note and push `origin fresh-context-review`
