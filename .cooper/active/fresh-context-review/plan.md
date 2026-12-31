@@ -1,7 +1,7 @@
 # Implementation Plan: Fresh-Context Subagent Execution for `cooper-review`
 
 ## Phase 1: Skill & Workflow Specification Updates
-- [ ] Task: Update `cooper-review` skill and local mirror (`skills/cooper-review/SKILL.md`, `.agents/skills/cooper-review/SKILL.md`)
+- [~] Task: Update `cooper-review` skill and local mirror (`skills/cooper-review/SKILL.md`, `.agents/skills/cooper-review/SKILL.md`)
   - [ ] Sub-task: Write failing unit tests in `tests/fresh-context-review.test.mjs` validating fresh-context subagent delegation, read-only ownership split, shell-access fallback, in-session fallback disclosure, optional Critical/High re-review recommendation, and mirror parity (Red)
   - [ ] Sub-task: Update `skills/cooper-review/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` to satisfy all test assertions (Green)
   - [ ] Sub-task: Refine wording for clarity and verify tests pass (Refactor)
