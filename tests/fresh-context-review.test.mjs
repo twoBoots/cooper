@@ -79,3 +79,35 @@ test('cooper-review SKILL.md enforces ownership split and optional Critical/High
     'must recommend an optional fresh-context re-review when Critical/High findings are fixed'
   );
 });
+
+const workflowPaths = [
+  path.join(repoRoot, '.cooper', 'definition', 'workflow.md'),
+  path.join(repoRoot, 'templates', 'workflow.md'),
+];
+
+test('workflow.md and templates/workflow.md document Fresh-Context Code Review guiding principle', () => {
+  for (const wfPath of workflowPaths) {
+    const content = fs.readFileSync(wfPath, 'utf8');
+    const rel = path.relative(repoRoot, wfPath);
+
+    assert.match(content, /Fresh-Context Code Review/i, `${rel} must include Fresh-Context Code Review principle`);
+    assert.match(content, /read-only fresh-context subagent/i, `${rel} must mandate read-only fresh-context subagent`);
+    assert.match(content, /in-session/i, `${rel} must document in-session fallback when subagents are unavailable`);
+    assert.match(content, /findings only/i, `${rel} must document findings-only subagent ownership split`);
+
+    // Living Files Stand Alone compliance checks on workflow files
+    assert.doesNotMatch(content, /#\d+/, `${rel} must not contain ticket/issue/PR numbers`);
+    assert.doesNotMatch(content, /\b(?:D|DEC-|OQ-)\d+\b/, `${rel} must not contain decision/open-question markers`);
+    assert.doesNotMatch(content, /§\d+/, `${rel} must not contain bare section-symbol numbers`);
+  }
+});
+
+test('docs/guide/workflow.md documents fresh-context subagent execution for /cooper-review', () => {
+  const guidePath = path.join(repoRoot, 'docs', 'guide', 'workflow.md');
+  const content = fs.readFileSync(guidePath, 'utf8');
+
+  assert.match(content, /fresh-context/i, 'docs/guide/workflow.md must mention fresh-context subagent review');
+  assert.match(content, /read-only/i, 'docs/guide/workflow.md must note the review subagent is read-only');
+  assert.match(content, /in-session/i, 'docs/guide/workflow.md must mention in-session fallback');
+});
+

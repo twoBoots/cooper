@@ -27,6 +27,7 @@
     3. **A declared dependency:** a package already in the project's manifest (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, or language equivalent) that implements it. A transitive dependency does not count until it is declared, and declaring it is a tech-stack change.
 
     Only when none fits does the track write its own, and `design.md` explains why each option did not fit. Adding a new dependency is a tech-stack change.
+15. **Fresh-Context Code Review:** Whenever the host agent runtime supports subagents, `cooper-review` MUST delegate the audit (diff inspection, Spec Delta compliance, styleguide compliance, correctness and security, Living Files Stand Alone compliance, Reuse Before Building compliance, and test/coverage verification) to a dedicated, read-only fresh-context subagent to eliminate implementation-session confirmation bias. When the host runtime's read-only subagent cannot run shell commands, the parent session collects the branch diff and test/coverage output beforehand and passes them verbatim to the subagent. Only fall back to in-session execution when subagents are unavailable in the host runtime, and explicitly disclose that fallback in the Review Report. The subagent returns findings only (no file edits or commits); the parent session owns Remediation Action choices, applying approved fixes, and Pre-PR Finalisation.
 
 ---
 
@@ -149,7 +150,7 @@ Triggered immediately after completing a task that concludes a Phase in `plan.md
 
 ### Track Finalization (PR & Teardown)
 
-Once all phases are complete and local review (`cooper-review`) has passed:
+Once all phases are complete and fresh-context local review (`cooper-review`) has passed:
 1. **Version Bump:** Prompt user for version increment (`major`, `minor`, `patch`, or `none`) via interactive question tool (e.g. `ask_question`). Update `package.json` / `manifest.json` if selected.
 2. **Pre-PR Finalization Commit & Spec Delta Integration**:
    - Before deleting the track folder, draft a temporary `prbody.md` (outside the repository, or remove before committing) detailing Track ID, work summary, requirement mappings, Spec Delta summary, and verification steps. **In `baseline` mode**, distil `proposal.md` and `design.md` into `prbody.md` so the PR description serves as the durable record of the rationale.
