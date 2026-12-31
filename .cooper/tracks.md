@@ -80,7 +80,7 @@ All active and completed Cooper tracks are registered below.
 - [x] **Track: Remove the Cooper Go CLI** (`remove-cli`)
   - Archive: [.cooper/archive/remove-cli/](.cooper/archive/remove-cli/)
 
-- [ ] **Track: Mandate Fresh-Context Subagent Execution for `cooper-review`** (`fresh-context-review`)
+- [x] **Track: Mandate Fresh-Context Subagent Execution for `cooper-review`** (`fresh-context-review`)
   - Worktree: `.worktrees/fresh-context-review`
   - Link: [.cooper/active/fresh-context-review/index.md](.cooper/active/fresh-context-review/index.md)
 
