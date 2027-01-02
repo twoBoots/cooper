@@ -1,13 +1,13 @@
 # Implementation Plan: Switch `twoBoots/cooper` to `baseline` Mode
 
 ## Phase 1: Historical Spec Delta Audit & Reconciliation
-- [ ] Task: Audit Historical `.cooper/active/` Spec Deltas
-  - [ ] Sub-task: Inspect `spec-deltas/` across the 13 historical track directories in `.cooper/active/`
-  - [ ] Sub-task: Identify any still-valid requirements not yet reflected in `.cooper/specs/` (excluding superseded Go CLI specs)
-- [ ] Task: Reconcile Unapplied Spec Deltas into Living Specs
-  - [ ] Sub-task: Merge any missing valid requirements into `.cooper/specs/` while enforcing Living Files Stand Alone
-  - [ ] Sub-task: Run `CI=true npm test` to verify living specs and docs tests remain green
-- [ ] Task: Phase 1 Verification & Checkpoint
+- [x] Task: Audit Historical `.cooper/active/` Spec Deltas (6caae2a)
+  - [x] Sub-task: Inspect `spec-deltas/` across the 13 historical track directories in `.cooper/active/`
+  - [x] Sub-task: Identify any still-valid requirements not yet reflected in `.cooper/specs/` (excluding superseded Go CLI specs)
+- [x] Task: Reconcile Unapplied Spec Deltas into Living Specs (6caae2a)
+  - [x] Sub-task: Merge any missing valid requirements into `.cooper/specs/` while enforcing Living Files Stand Alone
+  - [x] Sub-task: Run `CI=true npm test` to verify living specs and docs tests remain green
+- [~] Task: Phase 1 Verification & Checkpoint
   - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
   - [ ] Sub-task: Run `CI=true npm test`
   - [ ] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
