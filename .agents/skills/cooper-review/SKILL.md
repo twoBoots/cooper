@@ -17,6 +17,7 @@ You are an AI agent acting as a **Principal Software Engineer** and **Cooper Qua
 
 ## Operational Standards
 
+- **Fresh-Context Subagent Delegation (Mandatory):** Whenever the host agent runtime supports spawning subagents, the parent session MUST delegate the audit (`Review Protocol`) to a dedicated, read-only fresh-context subagent to prevent implementation-session confirmation bias and anchored context. Only execute the audit in-session when the host runtime cannot spawn subagents, and disclose that explicitly in the Review Report.
 - **Interactive Question Protocol (Mandatory):** When presenting single-choice or multiple-choice questions, remediation options, or confirmations, agents MUST invoke available interactive question tools (e.g. `ask_question`) rather than printing text choice lists in chat. Plain text chat lists are strictly a fallback when no interactive question tool exists in the environment.
 - **Context-Aware Suggestions:** Provide single-choice or multiple-choice options with context-aware suggestions. Prefix preferred choices with `(Recommended: <explanation>)`.
 - **Sequential Questioning:** When falling back to text chat, ask questions strictly one at a time and await user response before proceeding.
@@ -24,25 +25,43 @@ You are an AI agent acting as a **Principal Software Engineer** and **Cooper Qua
 
 ---
 
-## 1. Handshake & Context Initialization
+## 1. Handshake & Context Initialization (Parent Session)
 
 1. **Verify Handshake Index & Mode:** Locate `.cooper/index.md` and read `.cooper/config.json` (`baseline` or `full`).
 2. **Identify Track Context:**
    - Detect if working inside `.worktrees/<track_id>`.
    - If in project root, inspect active worktrees via `git troop` (and `.cooper/tracks.md` in `full` mode).
    - Confirm with the user which track is being reviewed.
-3. **Load Context Documents:**
-   - Read `.cooper/active/<track_id>/proposal.md` and `design.md`.
-   - Read `.cooper/active/<track_id>/spec-deltas/`.
-   - Read `.cooper/active/<track_id>/plan.md`.
-   - Read `.cooper/definition/product-guidelines.md` and `tech-stack.md`.
-   - Read all `.md` files in `.cooper/code_styleguides/`.
+3. **Prepare Context Inputs:**
+   - Identify the track artifacts to be audited:
+     - `.cooper/active/<track_id>/proposal.md` and `design.md`
+     - `.cooper/active/<track_id>/spec-deltas/`
+     - `.cooper/active/<track_id>/plan.md`
+     - `.cooper/definition/product-guidelines.md` and `tech-stack.md`
+     - All `.md` files in `.cooper/code_styleguides/`
+   - Pass these paths to the fresh-context subagent (or read them directly only when executing the in-session fallback).
 
 ---
 
 ## 2. Review Protocol
 
+### 2.0 Fresh-Context Subagent Delegation & Ownership Split
+1. **Default Delegation (Subagents Supported):**
+   - Spawn a dedicated, read-only fresh-context subagent acting under the **Principal Software Engineer** and **Cooper Quality Architect** persona (defined above) to execute `Diff Retrieval & Smart Chunking`, `Verification Checks`, and `Output Findings`.
+   - Supply only objective inputs in the subagent prompt: the reviewer persona, the worktree path (`.worktrees/<track_id>`), `<track_id>`, the context artifact paths from `Handshake & Context Initialization`, and the `Review Protocol` checklist.
+   - **No Anchoring Bias:** Do NOT inject implementation-session author rationalizations, informal design excuses, or prior conversation summaries into the subagent prompt.
+2. **Shell-Access Handling:**
+   - If the subagent runtime supports read-only shell/command execution, the subagent runs `git diff` and the test/coverage suite directly inside `.worktrees/<track_id>`.
+   - If the host runtime's read-only subagent cannot execute shell commands, the parent session MUST collect `git diff --shortstat origin/main...HEAD`, the full (or file-by-file) diff, and the test/coverage command output beforehand and pass them **verbatim** to the fresh-context subagent.
+3. **Strict Ownership Split (Findings Only):**
+   - The fresh-context subagent returns structured findings only (the Review Report) and **MUST NOT** modify workspace files, stage changes, or create commits.
+   - The parent session owns presenting the Review Report, prompting Remediation Action choices (`ask_question`), applying approved fixes, running tests, and executing `Pre-PR Finalisation & Pull Request Preparation`.
+4. **Graceful In-Session Fallback:**
+   - Only execute the `Review Protocol` in-session when the host agent runtime cannot spawn subagents.
+   - Explicitly record `In-Session Fallback (subagents unavailable in host runtime)` in the Review Report's `Execution Mode` field.
+
 ### 2.1 Diff Retrieval & Smart Chunking
+*(Executed by the fresh-context subagent, using parent-collected verbatim diff output when the subagent lacks shell access, or in-session on fallback.)*
 1. Check changed files between track branch and `main`:
    ```bash
    git diff --shortstat origin/main...HEAD
@@ -61,7 +80,7 @@ Analyze the implementation against:
 3. **Correctness & Security:**
    - Check for race conditions, null references, unhandled errors, secret leaks, or insecure input handling.
 4. **Test Suite & Coverage:**
-   - Execute the test suite: `CI=true npm test` (or project equivalent).
+   - Execute the test suite: `CI=true npm test` (or project equivalent), or inspect the verbatim test/coverage output collected by the parent session when the subagent lacks shell access.
    - Verify all new logic is covered with unit/integration tests and coverage meets target (>80%).
 5. **Living Files Stand Alone Compliance:**
    - Verify touched files in `.cooper/definition/`, `.cooper/specs/` (root and barrels), and `.cooper/active/<track_id>/spec-deltas/` contain no ticket/issue/PR/track numbers, decision or open-question markers (`D14`, `DEC-1`, `OQ-4`), or bare section numbers (`§4.2`, `section 3`, including self-references - use exact heading names instead).
@@ -80,12 +99,15 @@ Present findings in the following format:
 ```markdown
 # Review Report: [Track ID / Description]
 
+- **Execution Mode**: [Fresh-Context Subagent | In-Session Fallback (subagents unavailable in host runtime)]
+
 ## Summary
 [High-level evaluation of implementation quality, Spec Delta fidelity, and test coverage.]
 
 ## Verification Matrix
 - [ ] **Spec Delta Compliance**: [Pass/Fail/Partial] - [Notes]
 - [ ] **Styleguide Compliance**: [Pass/Fail]
+- [ ] **Living Files Stand Alone**: [Pass/Fail/N/A] - [Notes]
 - [ ] **Reuse Check**: [Pass/Fail/N/A] - [Notes]
 - [ ] **Test Coverage (>80%)**: [Pass/Fail] - [Coverage %]
 - [ ] **Test Results**: [Passed/Failed] - [Summary]
@@ -105,11 +127,13 @@ Present findings in the following format:
 
 ---
 
-## 4. Remediation & PR Preparation
+## 4. Remediation & PR Preparation (Parent Session)
+
+All remediation actions and Pre-PR Finalisation steps are executed by the **parent session** after receiving the Review Report.
 
 ### 4.1 Remediation Action
 - If issues are found, present choices using an interactive question tool (e.g. `ask_question`, falling back to single text chat questions if unavailable):
-  - **Apply Fixes:** Automatically apply suggested changes in worktree (using native file tools like `replace_file_content`), run tests, and commit `fix(cooper): Apply review suggestions`.
+  - **Apply Fixes:** Apply suggested changes in the worktree (using native file tools like `replace_file_content`), run tests, and commit `fix(cooper): Apply review suggestions`. If any Critical or High findings were fixed, recommend an optional fresh-context re-review pass before proceeding to Pre-PR Finalisation.
   - **Manual Edit:** Allow user to make edits manually.
   - **Accept as Is:** Proceed to PR creation.
 
