@@ -56,6 +56,13 @@ The Cooper installer (`install.sh`) and `cooper-setup` skill SHALL support `base
 - WHEN configuring repository structure
 - THEN `cooper-setup` MUST prompt the user to select `baseline` (recommended default) or `full` via an interactive question tool and persist the choice in `.cooper/config.json`.
 
+#### Scenario: Brownfield Full-to-Baseline Migration
+- GIVEN an existing repository configured in `full` mode with `.cooper/tracks.md` and `.cooper/archive/`
+- WHEN migrating the repository to `baseline` mode
+- THEN `.cooper/config.json` MUST be updated to `{"mode": "baseline"}`
+- AND `.cooper/index.md` MUST omit links to `tracks.md`, `active/`, and `archive/`
+- AND `.cooper/tracks.md`, `.cooper/archive/`, and any stale historical track directories in `.cooper/active/` MUST be removed from `main` after reconciling any unapplied spec deltas into `.cooper/specs/`.
+
 ### Requirement: Pure Framework Installation Without CLI Binary
 The Cooper installer (`install.sh`) SHALL scaffold only the markdown framework, agent skills, rules, Claude compatibility bridge, and [Troop](https://github.com/twoBoots/troop) worktree foundation, without compiling, downloading, or installing any Cooper CLI binary.
 
