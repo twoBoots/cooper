@@ -83,6 +83,10 @@ All active and completed Cooper tracks are registered below.
 - [x] **Track: Mandate Fresh-Context Subagent Execution for `cooper-review`** (`fresh-context-review`)
   - Archive: [.cooper/archive/fresh-context-review/](.cooper/archive/fresh-context-review/)
 
+- [ ] **Track: Switch `twoBoots/cooper` Repository to `baseline` Mode** (`switch-to-baseline`)
+  - Worktree: `.worktrees/switch-to-baseline`
+  - Link: [.cooper/active/switch-to-baseline/index.md](.cooper/active/switch-to-baseline/index.md)
+
 
 
 
