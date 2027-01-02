@@ -138,3 +138,71 @@ Cooper workflow documentation and the `cooper-review` skill SHALL mandate delega
 - WHEN findings are produced
 - THEN the subagent MUST return structured findings only and MUST NOT modify workspace files or create commits
 - AND the parent session MUST present Remediation Action choices via an interactive question tool, apply approved fixes using native file tools, run tests, commit accepted fixes, recommend an optional fresh-context re-review when Critical or High findings were fixed, and execute `Pre-PR Finalisation & Pull Request Preparation`.
+
+### Requirement: GitHub Pages Informative Landing Site & Build Automation
+The Cooper framework repository SHALL provide a public-facing, responsive web documentation site and landing page hosted on GitHub Pages, presenting Cooper's core pillars, quickstart installation, and workflow guides.
+
+#### Scenario: Interactive Landing Page Layout & Content
+- GIVEN a user navigating to the Cooper GitHub Pages URL
+- WHEN the landing page loads
+- THEN it MUST render a hero section featuring Cooper's elevator pitch and primary call-to-action buttons
+- AND it MUST present a prominent quickstart installation snippet
+- AND it MUST showcase Cooper's foundational pillars (Spec-Driven Development and [Troop](https://github.com/twoBoots/troop) worktree isolation)
+- AND it MUST render a visual workflow guide depicting the track lifecycle.
+
+#### Scenario: Workflow Guide Detail Precision
+- GIVEN the workflow guide at `docs/guide/workflow.md`
+- WHEN describing Git Notes tracking and quality review
+- THEN it MUST explain that Git Notes preserve implementation context against drift
+- AND it MUST specify that agents act as a principal engineer when conducting quality reviews before opening or merging a PR.
+
+#### Scenario: VitePress Static Site Generation & Build Validation
+- GIVEN the documentation source files located in `docs/` and root `package.json`
+- WHEN executing `npm run docs:build`
+- THEN VitePress MUST generate static HTML/CSS/JS assets in `docs/.vitepress/dist` without build errors or broken internal markdown links.
+
+#### Scenario: GitHub Actions Automated Pages Deployment
+- GIVEN a push event to the `main` branch affecting documentation or configuration files
+- WHEN the `.github/workflows/pages.yml` workflow executes
+- THEN it MUST check out the code, install Node.js dependencies, execute `npm run docs:build`, and deploy the resulting artifact to GitHub Pages with appropriate permissions.
+
+#### Scenario: Upstream Troop Attribution in Web Documentation
+- GIVEN any markdown or component file rendered on the Cooper documentation site
+- WHEN [Troop](https://github.com/twoBoots/troop) is introduced or referenced as a foundational tool
+- THEN it MUST link directly to `https://github.com/twoBoots/troop` in compliance with the External Dependency Attribution requirement.
+
+### Requirement: Reuse Before Building
+Cooper workflow documentation, tech-stack templates, and agent skills SHALL require agents to check for existing reuse options before introducing a new helper, composable, hook, component, or utility, and to verify compliance during code review.
+
+#### Scenario: Three-tier lookup order before writing a new helper
+- GIVEN an agent planning or implementing a track that needs a helper, composable, hook, component, or utility
+- WHEN evaluating how to provide the behavior
+- THEN the agent MUST check sources in strict order and take the first that fits:
+  1. The codebase (an existing module in the barrel or a shared workspace package that already does it or does it with a small extension)
+  2. The barrel's preferred libraries named in `tech-stack.md` for that concern
+  3. A declared dependency already present in the project's manifest (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, or language equivalent)
+- AND only when none fits MAY the track write a new helper, documenting in `design.md` why each option did not fit.
+
+#### Scenario: Undeclared transitive dependencies are excluded until declared
+- GIVEN a library that exists in a lockfile only as a transitive dependency
+- WHEN an agent checks declared dependencies under Reuse Before Building
+- THEN the transitive dependency MUST NOT be treated as an available declared dependency
+- AND declaring a transitive dependency or adding a new dependency MUST be treated as a tech-stack change documented in `tech-stack.md` before implementation.
+
+#### Scenario: Optional Preferred Libraries slot in tech-stack templates
+- GIVEN the starter `templates/tech-stack.md` template and `.cooper/definition/tech-stack.md`
+- WHEN a project or barrel defines its technology stack
+- THEN the template MUST provide an optional `Preferred Libraries` section organized by concern
+- AND when the section is empty or omits a concern, the preferred-libraries lookup step MUST be skipped.
+
+#### Scenario: Reuse check section in track design documents
+- GIVEN an agent executing `cooper-new-track` to author `.cooper/active/<track_id>/design.md`
+- WHEN the track introduces one or more new helpers, composables, hooks, components, or utilities
+- THEN `design.md` MUST include a `Reuse check` section listing, for each new helper, what the codebase, preferred libraries, and declared dependencies offer and why each did not fit
+- AND when a track introduces no new helpers, `design.md` MUST record the one-line form `Reuse check: none`.
+
+#### Scenario: Review skill audits new helpers against the Reuse check
+- GIVEN an agent executing `cooper-review` on a track diff
+- WHEN the diff introduces any new helper, composable, hook, component, or utility
+- THEN `cooper-review` MUST verify each new helper against `design.md`'s `Reuse check` section
+- AND flag any undocumented helper, duplicate of an existing codebase module, listed preferred library, or declared dependency, or import of an undeclared transitive dependency.

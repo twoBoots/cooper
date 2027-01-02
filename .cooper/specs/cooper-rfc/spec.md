@@ -43,3 +43,20 @@ The `cooper-rfc` skill SHALL mark the PR ready for merge and enforce human merge
 - THEN the Draft PR body MUST serve as the RFC document (problem, architecture, trade-offs, track breakdown, and reviewer actions)
 - AND the branch MUST propose living specification (`.cooper/specs/`) or `.cooper/definition/` diffs directly without committing `.cooper/active/<rfc_id>/` or `.cooper/tracks.md` to `main`
 - AND upon approval, the agent MUST mark the PR ready with `gh pr ready` and await human maintainer merge to `main`.
+
+### Requirement: Upstream Draft PR Review Surface
+The Cooper framework SHALL mandate that all architectural RFC initiatives are initialized and reviewed as Draft Pull Requests.
+
+#### Scenario: Opening RFC Pull Request
+- GIVEN an architect or agent completes an RFC proposal and living spec deltas
+- WHEN opening a pull request to the upstream repository
+- THEN the pull request MUST be created with the `--draft` flag
+- AND the PR description MUST outline the initiative, open questions, and impacted specs.
+
+### Requirement: Documentation of Draft PR Rationale
+The Cooper framework SHALL provide dedicated documentation explaining the comparative advantages and governance rationale of Draft PRs over standard PRs.
+
+#### Scenario: Accessing RFC Governance Guide
+- GIVEN a contributor or agent seeking guidance on Cooper architectural workflows
+- WHEN reading framework documentation
+- THEN `docs/rfc-draft-prs.md` MUST provide the comparison matrix, three core benefits, and milestone lifecycle flow.
