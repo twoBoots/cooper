@@ -84,8 +84,7 @@ All active and completed Cooper tracks are registered below.
   - Archive: [.cooper/archive/fresh-context-review/](.cooper/archive/fresh-context-review/)
 
 - [x] **Track: Mandate Merge Commits for Pull Requests** (`mandate-merge-commit-prs`)
-  - Worktree: `.worktrees/mandate-merge-commit-prs`
-  - Link: [.cooper/active/mandate-merge-commit-prs/index.md](.cooper/active/mandate-merge-commit-prs/index.md)
+  - Archive: [.cooper/archive/mandate-merge-commit-prs/](.cooper/archive/mandate-merge-commit-prs/)
 
 
 
