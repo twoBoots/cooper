@@ -74,7 +74,7 @@ Before opening a PR, delegate the review audit to a dedicated, read-only fresh-c
 - Draft the PR description (distilling `proposal.md` and `design.md` before deleting them in `baseline` mode).
 - Make the pre-PR finalisation commit: sync `origin/main`, apply `spec-deltas/` to `.cooper/specs/`, and either delete `.cooper/active/<track_id>/` (`baseline` mode) or move it to `.cooper/archive/<track_id>/` (`full` mode).
 - Push the finalised branch and open the PR (`gh pr create`). Commit any PR review fixes directly to the branch (and `.cooper/specs/` if requirements change) without recreating `.cooper/active/<track_id>/`.
-- Tear down the worktree cleanly using `git agent-stop <track_id>` after human approval and pull request merge.
+- Merge the PR using a **merge commit** (never squash-merge or rebase-merge, which lose track context, TDD/checkpoint history, and Git Notes), then tear down the worktree cleanly using `git agent-stop <track_id>`.
 
 <style>
 .lifecycle-flow {

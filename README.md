@@ -108,4 +108,4 @@ your-project/
    - Follow TDD (Red -> Green -> Refactor), attach Git Notes commit summaries, execute phase synchronization (`git fetch origin main`), and create phase checkpoints following `.cooper/definition/workflow.md`.
 3. **List Active Worktrees**: `git troop` (or invoke `cooper-status`).
 4. **Review, Finalise & Open PR**: Run `cooper-review`, apply Spec Deltas into `.cooper/specs/` and clean up `.cooper/active/<track_id>/` (deleted in `baseline` mode; moved to `.cooper/archive/<track_id>/` in `full` mode), push `<track_id>`, and submit PR (`gh pr create --body-file prbody.md`).
-5. **Merge & Teardown**: After PR approval and merge, teardown worktree via `git agent-stop <track_id>`.
+5. **Merge & Teardown**: After PR approval, merge using a **merge commit** (never squash-merge or rebase-merge, which lose track context and Git Notes), then teardown the worktree via `git agent-stop <track_id>`.

@@ -141,4 +141,37 @@ test('Workflow docs, templates, and README document pre-PR finalisation without 
   );
 });
 
+test('Workflow docs, templates, skills, and README mandate merge commits and prohibit squash/rebase merges', () => {
+  const files = [
+    '.cooper/definition/workflow.md',
+    'templates/workflow.md',
+    'skills/cooper-review/SKILL.md',
+    '.agents/skills/cooper-review/SKILL.md',
+    '.cooper/COOPER.md',
+    'docs/guide/workflow.md',
+    'README.md',
+  ];
+
+  for (const rel of files) {
+    const content = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+    const lower = content.toLowerCase();
+    assert.ok(
+      !lower.includes('prefer squash-merge'),
+      `${rel} must not recommend squash-merge`
+    );
+    assert.ok(
+      lower.includes('merge commit') || lower.includes('merge-commit'),
+      `${rel} must document mandatory merge commits`
+    );
+    assert.ok(
+      lower.includes('squash') && lower.includes('rebase'),
+      `${rel} must explicitly prohibit squash-merge and rebase-merge`
+    );
+  }
+
+  const srcReview = fs.readFileSync(path.join(repoRoot, 'skills/cooper-review/SKILL.md'), 'utf8');
+  const installedReview = fs.readFileSync(path.join(repoRoot, '.agents/skills/cooper-review/SKILL.md'), 'utf8');
+  assert.equal(srcReview, installedReview, 'Installed cooper-review SKILL.md must match source');
+});
+
 
