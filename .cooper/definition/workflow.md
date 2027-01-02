@@ -28,6 +28,7 @@
 
     Only when none fits does the track write its own, and `design.md` explains why each option did not fit. Adding a new dependency is a tech-stack change.
 15. **Fresh-Context Code Review:** Whenever the host agent runtime supports subagents, `cooper-review` MUST delegate the audit (diff inspection, Spec Delta compliance, styleguide compliance, correctness and security, Living Files Stand Alone compliance, Reuse Before Building compliance, and test/coverage verification) to a dedicated, read-only fresh-context subagent to eliminate implementation-session confirmation bias. When the host runtime's read-only subagent cannot run shell commands, the parent session collects the branch diff and test/coverage output beforehand and passes them verbatim to the subagent. Only fall back to in-session execution when subagents are unavailable in the host runtime, and explicitly disclose that fallback in the Review Report. The subagent returns findings only (no file edits or commits); the parent session owns Remediation Action choices, applying approved fixes, and Pre-PR Finalisation.
+16. **Merge Commits Mandatory for PRs:** Pull Requests MUST be merged using a **merge commit** (GitHub "Create a merge commit" / `git merge --no-ff`) in both `baseline` and `full` modes. **Squash-merge** and **rebase-merge** MUST NOT be used: squash-merge collapses branch history and permanently loses track context (including `.cooper/active/<track_id>/` artifacts deleted during pre-PR finalisation in `baseline` mode, per-task TDD commits, phase checkpoints, and Git Notes), while rebase-merge rewrites commit SHAs and detaches Git Notes and checkpoint references.
 
 ---
 
@@ -155,8 +156,9 @@ Once all phases are complete and fresh-context local review (`cooper-review`) ha
 2. **Pre-PR Finalization Commit & Spec Delta Integration**:
    - Before deleting the track folder, draft a temporary `prbody.md` (outside the repository, or remove before committing) detailing Track ID, work summary, requirement mappings, Spec Delta summary, and verification steps. **In `baseline` mode**, distil `proposal.md` and `design.md` into `prbody.md` so the PR description serves as the durable record of the rationale.
    - Sync with `origin/main` and apply `.cooper/active/<track_id>/spec-deltas/` into `.cooper/specs/` (stripping ticket/issue/PR/track numbers, decision or open-question markers, and bare section numbers, replacing section numbers with exact heading names).
-   - **In `baseline` mode:** Delete `.cooper/active/<track_id>/` in this pre-PR finalization commit so track files never appear in the PR diff or enter `main`'s tree. Prefer squash-merge or merge-commit (merge-commit preserves Git Notes if pushed); avoid rebase-merge.
+   - **In `baseline` mode:** Delete `.cooper/active/<track_id>/` in this pre-PR finalization commit so track files never appear in the PR diff or enter `main`'s tree.
    - **In `full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` (and update `.cooper/tracks.md` links to `.cooper/archive/<track_id>/`) in this pre-PR finalization commit.
+   - **Merge Strategy (Both Modes):** PRs MUST be merged using a **merge commit** (never squash-merge or rebase-merge) so full track history, deleted `.cooper/active/<track_id>/` context, TDD/checkpoint commits, and Git Notes remain preserved in git history.
 3. **Push Branch:** Push the finalized branch (`git push -u origin <track_id>`).
 4. **Open Pull Request (`gh pr create`)**:
    - Run `gh pr create --title "feat(cooper): <track_description>" --body-file prbody.md`.

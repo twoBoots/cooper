@@ -111,7 +111,7 @@ At the end of each Phase in `plan.md`:
    - **`baseline` mode (default):** Delete `.cooper/active/<track_id>/` in this commit so track files never appear in the PR diff or enter `main`'s tree.
    - **`full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` in this commit.
 3. Push the finalised branch and submit the PR via GitHub CLI: `gh pr create --body-file prbody.md`. Any PR review fixes are committed directly to the branch (and `.cooper/specs/` if requirements change) without recreating `.cooper/active/<track_id>/`.
-4. Teardown the isolated worktree after PR merge:
+4. Merge the PR using a **merge commit** (never squash-merge or rebase-merge, which lose track context, TDD/checkpoint history, and Git Notes), then teardown the isolated worktree:
    ```bash
    git agent-stop <track_id>
    ```
