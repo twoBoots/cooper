@@ -47,8 +47,8 @@ You are an AI agent acting as a **Principal Software Engineer** and **Cooper Qua
 
 ### 2.0 Fresh-Context Subagent Delegation & Ownership Split
 1. **Default Delegation (Subagents Supported):**
-   - Spawn a dedicated, read-only fresh-context subagent to execute `Diff Retrieval & Smart Chunking`, `Verification Checks`, and `Output Findings`.
-   - Supply only objective inputs in the subagent prompt: the worktree path (`.worktrees/<track_id>`), `<track_id>`, the context artifact paths from `Handshake & Context Initialization`, and the `Review Protocol` checklist.
+   - Spawn a dedicated, read-only fresh-context subagent acting under the **Principal Software Engineer** and **Cooper Quality Architect** persona (defined above) to execute `Diff Retrieval & Smart Chunking`, `Verification Checks`, and `Output Findings`.
+   - Supply only objective inputs in the subagent prompt: the reviewer persona, the worktree path (`.worktrees/<track_id>`), `<track_id>`, the context artifact paths from `Handshake & Context Initialization`, and the `Review Protocol` checklist.
    - **No Anchoring Bias:** Do NOT inject implementation-session author rationalizations, informal design excuses, or prior conversation summaries into the subagent prompt.
 2. **Shell-Access Handling:**
    - If the subagent runtime supports read-only shell/command execution, the subagent runs `git diff` and the test/coverage suite directly inside `.worktrees/<track_id>`.

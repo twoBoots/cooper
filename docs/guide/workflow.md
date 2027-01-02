@@ -68,7 +68,7 @@ Work strictly inside the dedicated [Troop](https://twoboots.github.io/troop) wor
   - Create a checkpoint commit and push (`git push origin <track_id>`).
 
 ## 4. Quality Review - `/cooper-review`
-Before opening a PR, delegate the review audit to a dedicated, read-only fresh-context subagent (falling back to in-session execution only when the host runtime cannot spawn subagents, and noting it in the Review Report) to eliminate implementation-session bias:
+Before opening a PR, delegate the review audit to a dedicated, read-only fresh-context subagent acting as a principal engineer (falling back to in-session execution only when the host runtime cannot spawn subagents, and noting it in the Review Report) to eliminate implementation-session bias:
 - Audit all changed files against the track's Spec Deltas, code styleguides, Living Files Stand Alone rules, Reuse Before Building checks, and test coverage criteria.
 - Return structured findings only from the subagent; the parent session presents Remediation Action choices, applies approved fixes, and executes Pre-PR Finalisation.
 - Draft the PR description (distilling `proposal.md` and `design.md` before deleting them in `baseline` mode).
