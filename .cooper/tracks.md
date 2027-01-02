@@ -83,7 +83,7 @@ All active and completed Cooper tracks are registered below.
 - [x] **Track: Mandate Fresh-Context Subagent Execution for `cooper-review`** (`fresh-context-review`)
   - Archive: [.cooper/archive/fresh-context-review/](.cooper/archive/fresh-context-review/)
 
-- [ ] **Track: Mandate Merge Commits for Pull Requests** (`mandate-merge-commit-prs`)
+- [x] **Track: Mandate Merge Commits for Pull Requests** (`mandate-merge-commit-prs`)
   - Worktree: `.worktrees/mandate-merge-commit-prs`
   - Link: [.cooper/active/mandate-merge-commit-prs/index.md](.cooper/active/mandate-merge-commit-prs/index.md)
 

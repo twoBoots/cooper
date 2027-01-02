@@ -10,7 +10,7 @@
   - [x] Sub-task: Update `Pre-PR Finalisation & Pull Request Preparation` in `skills/cooper-review/SKILL.md` and `.agents/skills/cooper-review/SKILL.md` (keeping both identical)
   - [x] Sub-task: Update `.cooper/COOPER.md`, `docs/guide/workflow.md`, and `README.md` with the mandatory merge-commit rule and context-preservation rationale
   - [x] Sub-task: Run `CI=true npm test` and confirm all tests pass (Green)
-- [~] Task: Phase 1 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `CI=true npm test`
-  - [ ] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
+- [x] Task: Phase 1 Verification & Checkpoint [checkpoint: 9036e1a]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `CI=true npm test`
+  - [x] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
