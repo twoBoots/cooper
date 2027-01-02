@@ -148,7 +148,6 @@ When the review passes:
      2. Apply `.cooper/active/<track_id>/spec-deltas/` directly into `.cooper/specs/` (enforcing Living Files Stand Alone).
      3. **In `baseline` mode:** Delete `.cooper/active/<track_id>/` in the same commit so track files never appear in the PR diff or enter `main`'s tree.
      4. **In `full` mode:** Move `.cooper/active/<track_id>/` to `.cooper/archive/<track_id>/` (and update `.cooper/tracks.md` links to `.cooper/archive/<track_id>/`) in the same commit so `main` stays atomic under branch protection.
-     5. **Merge Strategy (Both Modes):** Merge PRs using a **merge commit** only (never squash-merge or rebase-merge) so track context, TDD/checkpoint history, and Git Notes are preserved in git history.
    - Push the finalised branch: `git push -u origin <track_id>`.
 3. Prompt user to open PR:
    ```bash
@@ -156,5 +155,6 @@ When the review passes:
    ```
    - Remove `prbody.md`.
    - Any PR review fixes are committed directly to the branch (and `.cooper/specs/` if requirements change) without recreating `.cooper/active/<track_id>/`.
-4. **Teardown:**
+4. **Merge & Teardown:**
+   - **Merge Strategy (Both Modes):** Merge PRs using a **merge commit** only (never squash-merge or rebase-merge) so track context, TDD/checkpoint history, and Git Notes are preserved in git history.
    - After PR merge, run `git agent-stop <track_id>` to teardown the worktree.

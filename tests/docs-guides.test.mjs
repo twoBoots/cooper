@@ -167,6 +167,11 @@ test('Workflow docs, templates, skills, and README mandate merge commits and pro
       lower.includes('squash') && lower.includes('rebase'),
       `${rel} must explicitly prohibit squash-merge and rebase-merge`
     );
+    assert.match(
+      lower,
+      /(never\s+squash-merge|squash-merge.*must not)/,
+      `${rel} must explicitly prohibit squash-merge`
+    );
   }
 
   const srcReview = fs.readFileSync(path.join(repoRoot, 'skills/cooper-review/SKILL.md'), 'utf8');
