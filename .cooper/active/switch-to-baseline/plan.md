@@ -24,7 +24,7 @@
   - [x] Sub-task: Run `CI=true npm test`
   - [x] Sub-task: Run `npm run docs:build` (deferred to CI: `node_modules`/`vitepress` not installed in local Termux workspace; no `docs/` files changed)
   - [x] Sub-task: Confirm no broken references to deleted `.cooper/tracks.md`, `.cooper/archive/`, or historical `.cooper/active/` paths
-- [~] Task: Phase 2 Verification & Checkpoint
-  - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
-  - [ ] Sub-task: Run `CI=true npm test` and `npm run docs:build`
-  - [ ] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
+- [x] Task: Phase 2 Verification & Checkpoint [checkpoint: 4fd0069]
+  - [x] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
+  - [x] Sub-task: Run `CI=true npm test` and `npm run docs:build`
+  - [x] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
