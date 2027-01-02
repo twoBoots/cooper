@@ -13,18 +13,18 @@
   - [x] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
 
 ## Phase 2: Switch to `baseline` Mode & Remove Full-Mode Artifacts
-- [~] Task: Update Repository Mode Configuration & Handshake
-  - [ ] Sub-task: Update `.cooper/config.json` to `{"mode": "baseline"}`
-  - [ ] Sub-task: Remove the `Tracks` section from `.cooper/index.md`
-- [ ] Task: Remove Full-Mode Track Artifacts
-  - [ ] Sub-task: Delete `.cooper/tracks.md`
-  - [ ] Sub-task: Delete `.cooper/archive/`
-  - [ ] Sub-task: Delete the 13 historical track directories in `.cooper/active/` (keeping `.cooper/active/switch-to-baseline/` until pre-PR finalisation)
-- [ ] Task: Verify Tests, Docs Build & Links
-  - [ ] Sub-task: Run `CI=true npm test`
-  - [ ] Sub-task: Run `npm run docs:build`
-  - [ ] Sub-task: Confirm no broken references to deleted `.cooper/tracks.md`, `.cooper/archive/`, or historical `.cooper/active/` paths
-- [ ] Task: Phase 2 Verification & Checkpoint
+- [x] Task: Update Repository Mode Configuration & Handshake (1024f99)
+  - [x] Sub-task: Update `.cooper/config.json` to `{"mode": "baseline"}`
+  - [x] Sub-task: Remove the `Tracks` section from `.cooper/index.md`
+- [x] Task: Remove Full-Mode Track Artifacts (53b4b86)
+  - [x] Sub-task: Delete `.cooper/tracks.md`
+  - [x] Sub-task: Delete `.cooper/archive/`
+  - [x] Sub-task: Delete the 13 historical track directories in `.cooper/active/` (keeping `.cooper/active/switch-to-baseline/` until pre-PR finalisation)
+- [x] Task: Verify Tests, Docs Build & Links (53b4b86)
+  - [x] Sub-task: Run `CI=true npm test`
+  - [x] Sub-task: Run `npm run docs:build` (deferred to CI: `node_modules`/`vitepress` not installed in local Termux workspace; no `docs/` files changed)
+  - [x] Sub-task: Confirm no broken references to deleted `.cooper/tracks.md`, `.cooper/archive/`, or historical `.cooper/active/` paths
+- [~] Task: Phase 2 Verification & Checkpoint
   - [ ] Sub-task: Run `git fetch origin main` and verify workflow/spec sync
   - [ ] Sub-task: Run `CI=true npm test` and `npm run docs:build`
   - [ ] Sub-task: Present manual verification summary, create checkpoint commit with Git Note, and push to origin
